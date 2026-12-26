@@ -1,0 +1,22 @@
+{
+ "name": "Mercan Arena",
+ "short_name": "Mercan Arena",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f5f6fa",
+ "theme_color": "#0c8f97",
+ "icons": [
+  {
+   "src": "simge.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "simge.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

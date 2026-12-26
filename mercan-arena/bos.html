@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="2. sınıf Türkçe, matematik ve hayat bilgisi deneme sınavları">
 <link rel="icon" href="simge.svg">
+<link rel="apple-touch-icon" href="simge.png"><link rel="manifest" href="uygulama.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mercan Arena">
 <style>
 :root{color-scheme:light;--zemin:#f5f6fa;--kart:#fff;--ana:#414fae;--bas:#19243c;--yazi:#334155;--soluk:#5b6b82;--cizgi:#dbe2ec;--acik:#eef0ff;--iyi:#0b6b5b;--kotu:#b3261e}
 *{box-sizing:border-box;min-width:0}
@@ -25,18 +26,22 @@ button:disabled{opacity:.45;cursor:default}
 .dizi{display:flex;flex-wrap:wrap;gap:10px}
 .dizi>*{flex:1 1 150px}
 /* sınav ekranı */
-.ust{display:flex;align-items:center;gap:10px}
-.ust button{flex:none;padding:0 12px;font-size:16px}.ust #cik{width:48px;padding:0;font-size:26px}
-.ust div{flex:1}.ust h1{font-size:21px}
-#saat{font-size:20px;font-variant-numeric:tabular-nums;color:var(--bas);background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:6px 12px}
+.ust{display:flex;align-items:center;gap:8px}
+.ust button,#saat{flex:none;min-height:40px;height:40px;padding:0 10px;font-size:15px;border-radius:11px}.ust #cik{width:40px;padding:0;font-size:22px}
+.ust div{flex:1;line-height:1.15}.ust h1{font-size:17px;letter-spacing:0;white-space:nowrap}.ust .soluk{font-size:13px}
+#saat{display:grid;place-items:center;font-variant-numeric:tabular-nums;color:var(--bas);background:#fff;border:2px solid var(--cizgi);font-size:16px}
 #saat.az{color:var(--kotu);border-color:var(--kotu)}
-.cubuk{height:8px;border-radius:9px;background:var(--cizgi);overflow:hidden}.cubuk i{display:block;height:100%;background:var(--ana)}
+.cubuk{height:5px;border-radius:9px;background:var(--cizgi);overflow:hidden}.cubuk i{display:block;height:100%;background:var(--ana)}
 .soru,.siklar{border:1px solid;border-radius:16px;padding:14px;display:grid;gap:12px}
 .soru{background:#edf2ff;border-color:#bccafa}.siklar{background:#e8f6f1;border-color:#acd5c7}
-/* ileri/geri her soruda aynı yerde: ekranın altına sabit */
-.alt{position:fixed;inset:auto 0 0;z-index:2;background:#fff5e3;border-top:1px solid #e2cca2;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.alt div{max-width:832px;margin:auto;display:flex;justify-content:space-between;gap:16px}
-.alt button{min-height:56px;flex:0 1 220px;font-size:19px}
-main:has(.alt){padding-bottom:110px}
+/* sınavda sayfa kaymaz, yalnız .kaydir kayar: telefonda adres çubuğu açılıp kapanmaz, düğmeler yerinde durur */
+.sinavda body{position:fixed;inset:0;overflow:hidden}
+.sinavda main{height:100vh;height:100dvh;max-width:none;padding:0;display:flex;flex-direction:column;gap:0}
+.sinavda .ust,.sinavda .cubuk,.kaydir{width:100%;max-width:860px;margin-inline:auto}
+.sinavda .ust{padding:7px 14px}.sinavda .cubuk{flex:none;border-radius:0}
+.kaydir{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 14px 18px;display:grid;gap:12px;align-content:start}
+.alt{flex:none;background:#fff5e3;border-top:1px solid #e2cca2;padding:8px 14px calc(8px + env(safe-area-inset-bottom))}.alt div{max-width:832px;margin:auto;display:flex;justify-content:space-between;gap:16px}
+.alt button{min-height:50px;flex:0 1 220px;font-size:19px}
 .geri{background:#c62b38;border-color:#c62b38;color:#fff}
 .soru .t{font-size:clamp(18px,4.6vw,21px);line-height:1.4;font-weight:650;color:var(--bas)}
 .t u,.cerceve u{text-decoration-thickness:2px;text-underline-offset:4px}
@@ -72,13 +77,24 @@ dialog>div{display:grid;gap:14px}
 .rd{background:#12805d}.ry{background:#c62b38}.dilim .rb,.rb{background:#c3cddb;color:var(--bas)}
 @media(max-width:560px){.grafik{grid-template-columns:1fr}.dagilim th i{display:block;margin:0 auto 3px}}
 .dagilim{width:100%;font-size:16px}.dagilim td,.dagilim th{padding:8px 8px;border-color:var(--cizgi)}.dagilim td+td,.dagilim th+th{text-align:center}
+/* cevap anahtarı: optik form düzeni */
+.anahtar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px}.anahtar h3{margin-bottom:6px}
+.anahtar button{width:100%;min-height:36px;padding:2px;border:0;border-bottom:1px solid var(--cizgi);border-radius:0;background:none;gap:4px;justify-content:flex-start}
+.anahtar button>b{width:24px;text-align:right;margin-right:4px;font-size:15px}
+.anahtar .im{width:20px;margin-left:auto;text-align:center;font-size:18px;font-weight:800}
+.hc{flex:none;width:23px;height:23px;border-radius:50%;border:1.5px solid #b4c0d1;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:var(--soluk);line-height:1}
+.hc.hd{background:#12805d;border-color:#12805d;color:#fff}.hc.hy{background:#c62b38;border-color:#c62b38;color:#fff}.hc.ha{border:2.5px solid #12805d;color:#0b6b5b}
+.imd{color:#12805d}.imy{color:#c62b38}.imb{color:var(--soluk)}
+.acik{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.acik span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:700px){.anahtar{grid-template-columns:1fr}.anahtar .sut{columns:2;column-gap:14px}.anahtar button{break-inside:avoid;gap:3px}.anahtar button>b{width:20px;margin-right:2px}.anahtar .im{width:16px}}
+@media(max-width:375px){.hc{width:21px;height:21px}.anahtar .sut{column-gap:8px}}
 .konular{margin:0;padding-left:20px}
-.ink{border-top:1px solid var(--cizgi);padding-top:16px;display:grid;gap:10px}
+.ink:focus{outline:0}.ink{border-top:1px solid var(--cizgi);padding-top:16px;display:grid;gap:10px}
 .sec.d{border-color:var(--iyi);background:#dff5ec}.sec.y{border-color:var(--kotu);background:#fdeceb}.sec em{font-style:normal;font-weight:700;font-size:14px;margin-left:auto}.sk.resim .sec em{margin:0}
 .d em{color:var(--iyi)}.y em{color:var(--kotu)}
 .cozum{background:var(--acik);border-radius:12px;padding:10px 14px}
 .secili{background:var(--acik);border-color:var(--ana)}
-@media(max-width:620px){.sk.yan{grid-template-columns:repeat(2,minmax(0,1fr))}.ust{gap:7px}.ust h1{font-size:18px}.ust button{padding:0 9px;font-size:15px}#saat{font-size:17px;padding:9px 8px}.sk.resim button,.sk.resim .sec{font-size:14px}.kart{padding:16px}th,td{padding:6px 12px}.sk.yan:not(.resim) button,.sk.yan:not(.resim) .sec{padding:8px;gap:8px}}
+@media(max-width:620px){.sk.yan{grid-template-columns:repeat(2,minmax(0,1fr))}.sk.resim button,.sk.resim .sec{font-size:14px}.kart{padding:16px}th,td{padding:6px 12px}.sk.yan:not(.resim) button,.sk.yan:not(.resim) .sec{padding:8px;gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <main id="ana"></main>
@@ -96,7 +112,7 @@ const sorular=(d,b)=>d.bolumler.filter(x=>b=='tum'||x.id==b).flatMap(x=>x.sorula
 const sure=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
 const HARF='ABCD';
 let saat=0;
-function goster(html){clearInterval(saat);ana.innerHTML=html;scrollTo(0,0);const h=ana.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function goster(html,sinavda=false){clearInterval(saat);document.documentElement.classList.toggle('sinavda',sinavda);ana.innerHTML=html;scrollTo(0,0);const h=ana.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 function pencere(html){$('penic').innerHTML=html;if(!pen.open)pen.showModal()}
 const kapat=()=>{if(pen.open)pen.close()};
 
@@ -140,8 +156,8 @@ function sinav(){const a=K.aktif;if(!a)return liste();const d=deneme(a.id),L=sor
   function ciz(){const q=L[a.i],son=a.i==L.length-1;
     goster(`<header class="ust"><button id="cik" aria-label="Ara ver" title="Ara ver">×</button><div><h1>Soru ${a.i+1} / ${L.length}</h1><span class="soluk">${q.ders}</span></div><button id="har">Sorular</button><strong id="saat" role="timer" aria-label="Kalan süre"></strong></header>
     <div class="cubuk"><i style="width:${(a.i+1)/L.length*100}%"></i></div>
-    <section class="soru">${govde(q)}</section><section class="siklar">${siklar(q,a.cev[q.ad])}</section>
-    <nav class="alt" aria-label="Sorular arasında geçiş"><div><button id="on" class="geri" ${a.i?'':'disabled'}>← Geri</button><button id="ile" class="asil">${son?'Bitir':'İleri →'}</button></div></nav>`);
+    <div class="kaydir"><section class="soru">${govde(q)}</section><section class="siklar">${siklar(q,a.cev[q.ad])}</section></div>
+    <nav class="alt" aria-label="Sorular arasında geçiş"><div><button id="on" class="geri" ${a.i?'':'disabled'}>← Geri</button><button id="ile" class="asil">${son?'Bitir':'İleri →'}</button></div></nav>`,true);
     for(const b of ana.querySelectorAll('[data-s]'))b.onclick=()=>{const s=+b.dataset.s;if(a.cev[q.ad]===s)delete a.cev[q.ad];else a.cev[q.ad]=s;yaz();for(const o of ana.querySelectorAll('[data-s]'))o.setAttribute('aria-pressed',a.cev[q.ad]===+o.dataset.s)};
     $('on').onclick=()=>git(a.i-1);$('ile').onclick=()=>son?bitirSor():git(a.i+1);$('har').onclick=harita;
     $('cik').onclick=()=>{pencere('<h2>Ara vermek ister misin?</h2><p>İşaretlerin kaydedilir, süre durur. Sonra kaldığın yerden devam edersin.</p><div class="dizi"><button id="p1">Sınava dön</button><button class="asil" id="p2">Ara ver</button></div>');$('p1').onclick=kapat;$('p2').onclick=()=>{kapat();yaz();detay(a.id)}};
@@ -160,15 +176,24 @@ function sonuc(r){const d=deneme(r.id),L=sorular(d,r.b),kotu=L.filter(q=>r.cev[q
   let bas=0;const yay=(n,renk)=>{const p=n/G.n*100,k=p>0&&p<100?.8:0,s=n?`<circle cx="60" cy="60" r="50" pathLength="100" stroke="var(--${renk})" stroke-dasharray="${Math.max(p-k,.4)} 100" stroke-dashoffset="${-bas}"/>`:'';bas+=p;return s};
   const grafik=`<div class="grafik"><div class="halka"><svg viewBox="0 0 120 120" role="img" aria-label="${G.d} doğru, ${G.y} yanlış, ${G.b} boş"><g transform="rotate(-90 60 60)">${yay(G.d,'d')}${yay(G.y,'y')}${yay(G.b,'b')}</g></svg><p class="puan">${r.d}<small>/ ${r.n} doğru</small></p></div>
   <div class="cubuklar">${dersOzet.map(x=>`<div><p>${x.ad}<span>${x.d}/${x.n}</span></p><div class="dilim" aria-hidden="true">${[['rd',x.d],['ry',x.y],['rb',x.b]].map(([c,n])=>n?`<i class="${c}" style="flex:${n}">${n}</i>`:'').join('')}</div></div>`).join('')}</div></div>`;
+  /* her satır bir soru: numara, dört yuvarlak, sonuç işareti */
+  const satirAnahtar=q=>{const n=L.indexOf(q),c=r.cev[q.ad],dg=c===q.a,im=c==null?['imb','–','boş']:dg?['imd','✓','doğru']:['imy','✗','yanlış'];
+    const yuv=[...HARF].map((x,i)=>`<span class="hc ${i==c?(dg?'hd':'hy'):i==q.a?'ha':''}">${x}</span>`).join('');
+    return `<button data-git="${n}" aria-label="Soru ${n+1}: ${im[2]}, ${c==null?'':`senin cevabın ${HARF[c]}, `}doğru cevap ${HARF[q.a]}"><b>${n+1}</b>${yuv}<span class="im ${im[0]}">${im[1]}</span></button>`};
+  const anahtar=B.map(x=>`<div><h3>${x.ad}</h3><div class="sut">${L.filter(q=>q.ders==x.ad).map(satirAnahtar).join('')}</div></div>`).join('');
   const konu={};for(const q of kotu)(konu[q.ders]=konu[q.ders]||new Set).add(q.k);
   goster(`<h1>${d.ad} bitti</h1><section class="kart">${grafik}
   <table class="dagilim"><thead><tr><th>Ders</th><th><i class="rd"></i>Doğru</th><th><i class="ry"></i>Yanlış</th><th><i class="rb"></i>Boş</th></tr></thead><tbody>${dersOzet.map(say).join('')}</tbody></table>
   ${kotu.length?`<h2>Tekrar bakılacak konular</h2><ul class="konular">${Object.entries(konu).map(([k,v])=>`<li><b>${k}:</b> ${[...v].join(', ')}</li>`).join('')}</ul>`:'<h2>Hepsi doğru, tebrikler!</h2>'}
   <div class="dizi"><button id="p1">Denemeler</button><button id="p2" class="asil">Yeniden çöz</button></div></section>
+  <section class="kart"><h2>Cevap anahtarı</h2>
+  <p class="acik"><span><i class="hc hd" style="font-style:normal">A</i>Doğru işaretledin</span><span><i class="hc hy" style="font-style:normal">A</i>Yanlış işaretledin</span><span><i class="hc ha" style="font-style:normal">A</i>Doğrusu buydu</span></p>
+  <div class="anahtar">${anahtar}</div><p class="soluk">Soruyu ve çözümünü görmek için satıra dokun.</p></section>
   <section class="kart"><h2>Cevapları incele</h2><div class="dizi"><button id="f1">Yanlış ve boşlar (${kotu.length})</button><button id="f2">Tüm sorular (${L.length})</button></div><div id="inc" style="display:grid;gap:22px"></div></section>`);
   const f=hep=>{$('f1').classList.toggle('secili',!hep);$('f2').classList.toggle('secili',hep);
-    $('inc').innerHTML=(hep?L:kotu).map(q=>{const c=r.cev[q.ad];return `<article class="ink"><h3>${q.ders} · Soru ${L.indexOf(q)+1} <span class="soluk">${q.k}${c==null?' · boş':''}</span></h3>${govde(q)}${siklar(q,c,true)}<p class="cozum">${q.c}</p></article>`}).join('')||'<p>Yanlış ya da boş sorun yok.</p>'};
+    $('inc').innerHTML=(hep?L:kotu).map(q=>{const c=r.cev[q.ad];return `<article class="ink" id="ink${L.indexOf(q)}" tabindex="-1"><h3>${q.ders} · Soru ${L.indexOf(q)+1} <span class="soluk">${q.k}${c==null?' · boş':''}</span></h3>${govde(q)}${siklar(q,c,true)}<p class="cozum">${q.c}</p></article>`}).join('')||'<p>Yanlış ya da boş sorun yok.</p>'};
   $('f1').onclick=()=>f(false);$('f2').onclick=()=>f(true);f(!kotu.length);
+  for(const b of ana.querySelectorAll('[data-git]'))b.onclick=()=>{f(true);const e=$('ink'+b.dataset.git);e.scrollIntoView();e.focus({preventScroll:true})};
   $('p1').onclick=liste;$('p2').onclick=()=>detay(r.id)}
 liste();
 </script></body></html>
