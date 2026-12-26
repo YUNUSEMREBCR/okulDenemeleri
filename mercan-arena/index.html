@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>Mercan Arena</title>
-<meta name="claude:search" content="Mercan Arena is a Turkish top-down arena shooter for primary school children. The player picks one of six sea heroes and shoots the robot carrying the right answer. Crystals open logic puzzles and second-grade maths questions, and heart chests open column addition where the carry is dragged up and the units down. Each round moves to another cartoon world: seabed, space, forest or snow. Ends with a topic report. Also: matematik oyunu, eldeli toplama, BİLSEM hazırlık.">
+<meta name="claude:search" content="Mercan Arena is a Turkish top-down arena shooter for primary school children. The player picks one of six sea heroes and shoots the robot carrying the right answer. Crystals open logic puzzles and second-grade maths questions, and heart chests open column addition where the carry is dragged up and the units down. Each round moves to another cartoon world: seabed, space, forest or snow. Ends with a topic report. Also: matematik oyunu, eldeli toplama.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="description" content="Matematik ve zekâ sorulu arena oyunu. Doğru cevabı taşıyan robotu vur!">
 <meta property="og:title" content="Mercan Arena"><meta property="og:description" content="Doğru cevabı taşıyan robotu vur!">
@@ -30,6 +30,15 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 .scr{position:fixed;inset:0;overflow-y:auto;z-index:5}
 #menu{background:linear-gradient(#17b3b0,#07525f)}
 #menu .in{max-width:640px;min-height:100%;margin:auto;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:11px;text-align:center;color:#fff}
+#giris{background:#f5f6fa;z-index:9;color:#19243c}
+#giris .in{min-height:100%;max-width:720px;margin:auto;padding:20px 16px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+#giris h1{font-size:30px;line-height:1.15;font-weight:800;text-align:center}
+#giris .iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#giris button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:230px;padding:18px 10px;border-radius:28px;background:#fff;color:#19243c;border:3px solid #bccafa;line-height:1.2}
+#giris button svg{width:92px;height:92px;margin-bottom:6px}
+#giris b{font-size:clamp(20px,5.6vw,28px);font-weight:800}#giris small{font-size:15px;font-weight:600;color:#4b5a72}
+#gbos{border-color:#414fae!important}#goyun{background:#e2f6f4!important;border-color:#17a09d!important}
+@media(max-height:430px){#giris button{min-height:170px}#giris button svg{width:64px;height:64px}}
 #menu h1{font-size:clamp(40px,11vw,64px);line-height:1;font-weight:800;text-shadow:0 5px 0 var(--deep)}
 #heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #heroes button{background:#0b6f7c;color:#fff;border-radius:20px;padding:6px 6px 12px;border:4px solid transparent;line-height:1.2;font-size:14px}
@@ -41,11 +50,15 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 #grades button[aria-pressed=true]{background:#fff;color:var(--ink)}
 #how{font-size:16px;max-width:34em;margin:0 auto}
 </style>
+<div id="giris" class="scr"><div class="in"><h1>Bugün ne yapıyoruz?</h1><div class="iki">
+<button id="gbos"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#19243c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="5" width="38" height="54" rx="5" fill="#eef0ff"/><g fill="none"><circle cx="19" cy="18" r="3.5"/><circle cx="19" cy="31" r="3.5" fill="#1b9a72"/><circle cx="19" cy="44" r="3.5"/><path d="M27 18h14M27 31h14M27 44h8"/></g><path d="M40 47l15-20 6 4.500-15 20-8 3z" fill="#ffd45c"/></g></svg><b>BÖS Hazırlık</b><small>Sınav denemeleri</small></button>
+<button id="goyun"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0c8f97"/><g fill="none" stroke="#143642" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M32 53V20M32 42 18 32V21M32 36 46 27V17"/></g><g fill="none" stroke="#ff6b6b" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 53V20M32 42 18 32V21M32 36 46 27V17"/></g></svg><b>Mercan Arena</b><small>Oyun</small></button>
+</div></div></div>
 <div id="menu" class="scr"><div class="in">
 <h1>Mercan Arena</h1>
 <div id="heroes"></div>
 <div id="grades"></div><div id="ders"></div>
-<div class="two"><button class="go" id="play">Haritaya git</button><button class="alt" id="freeb">Serbest oyun</button><button class="alt" id="dlb">Dolabım</button><button class="alt" id="learn">Nasıl oynanır?</button></div>
+<div class="two"><button class="go" id="play">Haritaya git</button><button class="alt" id="freeb">Serbest oyun</button><button class="alt" id="dlb">Dolabım</button><button class="alt" id="learn">Nasıl oynanır?</button><button class="alt" id="anas">Ana sayfa</button></div>
 <p id="how">Soldaki oklarla yürü, sağdaki düğmeyle gittiğin yöne ateş et.<br>Bilgisayarda: ok tuşları, boşluk ve E.</p>
 <p id="total"></p>
 </div></div>
@@ -1027,7 +1040,11 @@ function menu(){G={bots:[],mode:'menu',freeze:0};$('map').hidden=$('ov').hidden=
 const icon=()=>$('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M3 9h4l6-5v16l-6-5H3z"/><path fill="none" d="${save.mute?'M16 9l6 6M22 9l-6 6':'M16 8q4 4 0 8M19 5q7 7 0 14'}"/></svg>`;
 
 /* ---------- kontroller ---------- */
-$('play').onclick=()=>{wake();openMap()};$('mback').onclick=menu;$('dlb').onclick=()=>{wake();dolap(menu)};$('dlm').onclick=()=>{wake();dolap(()=>{$('ov').hidden=true;dlY()})};$('freeb').onclick=()=>{wake();$('freeb').blur();start()};$('learn').onclick=()=>{wake();$('learn').blur();start(true)};$('pau').onclick=pause;$('snd').onclick=()=>{save.mute=!save.mute;store();icon()};$('sup').addEventListener('pointerdown',e=>{e.preventDefault();wake();useSup()});$('sup').addEventListener('click',e=>{if(e.detail==0)useSup()});
+$('play').onclick=()=>{wake();openMap()};$('mback').onclick=menu;$('dlb').onclick=()=>{wake();dolap(menu)};$('dlm').onclick=()=>{wake();dolap(()=>{$('ov').hidden=true;dlY()})};$('freeb').onclick=()=>{wake();$('freeb').blur();start()};$('learn').onclick=()=>{wake();$('learn').blur();start(true)};
+/* açılış ekranı: sınav mı oyun mu. #oyun ile gelinirse atlanır */
+const giris=ac=>{$('giris').hidden=!ac;$('menu').inert=ac};
+$('gbos').onclick=()=>{location.href='bos.html'};$('goyun').onclick=()=>{wake();giris(false)};$('anas').onclick=()=>giris(true);giris(location.hash!='#oyun');
+$('pau').onclick=pause;$('snd').onclick=()=>{save.mute=!save.mute;store();icon()};$('sup').addEventListener('pointerdown',e=>{e.preventDefault();wake();useSup()});$('sup').addEventListener('click',e=>{if(e.detail==0)useSup()});
 const pad=()=>({x:92,y:innerHeight-98});
 const to=e=>G.kind=='kazi'&&!bonus()&&G.mode=='play'?kaz(e.clientX/S+G.cam.x,e.clientY/S+G.cam.y):fire(e.clientX/S+G.cam.x-G.me.x,e.clientY/S+G.cam.y-G.me.y);
 cv.addEventListener('pointerdown',e=>{if(G.mode!='play')return;wake();const o={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,t:performance.now()},p=pad(),px=e.clientX-p.x,py=e.clientY-p.y;if(!mv&&Math.hypot(px,py)<88){const l=Math.max(1,Math.hypot(px,py)/46);mv={...o,x:p.x,y:p.y,dx:px/l,dy:py/l,on:1}}else if(e.pointerType=='mouse'){to(e);return}else if(e.clientX<innerWidth/2&&!mv)mv=o;else if(!aim)aim=o;try{cv.setPointerCapture(e.pointerId)}catch(x){}});

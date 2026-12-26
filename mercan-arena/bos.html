@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>BÖS Hazırlık</title>
+<meta name="claude:search" content="Second-grade practice exams in Turkish. A child picks an exam or one subject, answers four-option questions with pictures against a clock, moves freely between questions, and sees the score, weak topics and explanations only after finishing. Plain exam-paper look with a blue question box and green answer box. Also: deneme sınavı, 2. sınıf Türkçe, matematik, hayat bilgisi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2. sınıf Türkçe, matematik ve hayat bilgisi deneme sınavları">
+<link rel="icon" href="simge.svg">
+<style>
+:root{color-scheme:light;--zemin:#f5f6fa;--kart:#fff;--ana:#414fae;--bas:#19243c;--yazi:#334155;--soluk:#5b6b82;--cizgi:#dbe2ec;--acik:#eef0ff;--iyi:#0b6b5b;--kotu:#b3261e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+main{max-width:860px;margin:auto;padding:16px 14px 40px;display:grid;gap:14px}
+h1,h2,h3,p{margin:0}h1,h2,h3{color:var(--bas);line-height:1.2}
+h1{font-size:clamp(26px,6vw,36px);letter-spacing:-.02em}h2{font-size:21px}h3{font-size:17px}
+h1:focus{outline:0}
+button,.dugme{font:inherit;font-weight:700;color:var(--bas);background:var(--kart);border:2px solid var(--cizgi);border-radius:14px;min-height:50px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+.asil{background:var(--ana);border-color:var(--ana);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #3447b0;outline-offset:3px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;padding:20px;display:grid;gap:14px}
+.sinav{width:100%;text-align:left;justify-content:space-between;gap:12px;padding:20px;border-radius:20px;font-weight:400}
+.sinav b{display:block;font-size:22px;color:var(--bas)}
+.soluk{color:var(--soluk);font-size:15px}
+.dizi{display:flex;flex-wrap:wrap;gap:10px}
+.dizi>*{flex:1 1 150px}
+/* sınav ekranı */
+.ust{display:flex;align-items:center;gap:10px}
+.ust button{flex:none;padding:0 12px;font-size:16px}.ust #cik{width:48px;padding:0;font-size:26px}
+.ust div{flex:1}.ust h1{font-size:21px}
+#saat{font-size:20px;font-variant-numeric:tabular-nums;color:var(--bas);background:#fff;border:2px solid var(--cizgi);border-radius:12px;padding:6px 12px}
+#saat.az{color:var(--kotu);border-color:var(--kotu)}
+.cubuk{height:8px;border-radius:9px;background:var(--cizgi);overflow:hidden}.cubuk i{display:block;height:100%;background:var(--ana)}
+.soru,.siklar{border:1px solid;border-radius:16px;padding:14px;display:grid;gap:12px}
+.soru{background:#edf2ff;border-color:#bccafa}.siklar{background:#e8f6f1;border-color:#acd5c7}
+/* ileri/geri her soruda aynı yerde: ekranın altına sabit */
+.alt{position:fixed;inset:auto 0 0;z-index:2;background:#fff5e3;border-top:1px solid #e2cca2;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.alt div{max-width:832px;margin:auto;display:flex;justify-content:space-between;gap:16px}
+.alt button{min-height:56px;flex:0 1 220px;font-size:19px}
+main:has(.alt){padding-bottom:110px}
+.geri{background:#c62b38;border-color:#c62b38;color:#fff}
+.soru .t{font-size:clamp(18px,4.6vw,21px);line-height:1.4;font-weight:650;color:var(--bas)}
+.t u,.cerceve u{text-decoration-thickness:2px;text-underline-offset:4px}
+.metin{background:#fff;border:1px solid #bccafa;border-radius:12px;padding:12px 14px;font-size:18px;line-height:1.6;color:var(--bas)}
+.metin .sahne{margin:0 auto 10px}.gorsel{gap:12px}.metin h3{text-align:center;margin-bottom:6px;color:var(--ana)}
+.gorsel{background:#fff;border:1px solid #d3dcf7;border-radius:12px;padding:12px;display:grid;justify-items:center}
+svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
+.cerceve{font-size:20px;font-weight:650;color:var(--bas);text-align:center}
+.cerceve s{display:inline-block;width:28px;height:28px;border:2.5px solid var(--bas);border-radius:6px;vertical-align:-6px;margin:0 2px}
+.satir{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center}.satir span{display:grid;justify-items:center;font-size:16px;color:var(--bas)}.satir i{font-style:normal;font-size:40px;line-height:1.25}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:18px;color:var(--bas);justify-self:start}.liste b{display:inline-block;min-width:38px}
+table{border-collapse:collapse;font-size:18px;color:var(--bas)}th,td{border:1.5px solid #9fb0d8;padding:6px 18px;text-align:left}th{background:var(--acik)}
+.sk{display:grid;gap:8px}.sk.yan{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sk button,.sk .sec{width:100%;justify-content:flex-start;text-align:left;gap:12px;font-size:18px;font-weight:600;min-height:58px;border:2px solid #9ac9b9;border-radius:14px;background:#fff;padding:8px 14px;display:flex;align-items:center;color:var(--bas);line-height:1.35}
+.sk .h{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #165f4a;display:grid;place-items:center;font-weight:800;font-size:16px}
+.sk.resim button,.sk.resim .sec{flex-direction:column;justify-content:flex-start;text-align:center;font-size:15px;gap:6px;padding:10px 6px}
+.sk.resim .c{width:100%;display:grid;justify-items:center}
+.sk button[aria-pressed=true]{background:#cef0e3;border-color:#165f4a}.sk button[aria-pressed=true] .h{background:#165f4a;color:#fff}
+/* pencere */
+dialog{border:0;border-radius:20px;padding:20px;width:min(94vw,520px);max-height:88vh;color:var(--yazi);overflow:auto}dialog::backdrop{background:#19243cb8}
+dialog>div{display:grid;gap:14px}
+.harita{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}.harita button{padding:0;min-height:46px;border-radius:10px}
+.harita .dolu{background:#cef0e3;border-color:#165f4a}.harita [aria-current]{outline:3px solid var(--ana);outline-offset:1px}
+/* sonuç */
+/* grafik: halka = genel sonuç, çubuklar = dersler */
+.grafik{display:grid;grid-template-columns:190px 1fr;gap:16px 28px;align-items:center;--d:#12805d;--y:#c62b38;--b:#c3cddb}
+.halka{position:relative;width:190px;justify-self:center}.halka circle{fill:none;stroke-width:15}
+.puan{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:50px;font-weight:800;color:var(--bas);line-height:1}
+.puan small{font-size:16px;color:var(--soluk);font-weight:700;margin-top:4px}
+.cubuklar{display:grid;gap:12px}.cubuklar p{display:flex;justify-content:space-between;font-weight:700;color:var(--bas);margin-bottom:4px}.cubuklar p span{color:var(--soluk)}
+.dilim{display:flex;gap:2px;height:28px;border-radius:8px;overflow:hidden}.dilim i{font-style:normal;font-weight:700;font-size:15px;color:#fff;display:grid;place-items:center;min-width:22px}
+.dagilim th i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.rd{background:#12805d}.ry{background:#c62b38}.dilim .rb,.rb{background:#c3cddb;color:var(--bas)}
+@media(max-width:560px){.grafik{grid-template-columns:1fr}.dagilim th i{display:block;margin:0 auto 3px}}
+.dagilim{width:100%;font-size:16px}.dagilim td,.dagilim th{padding:8px 8px;border-color:var(--cizgi)}.dagilim td+td,.dagilim th+th{text-align:center}
+.konular{margin:0;padding-left:20px}
+.ink{border-top:1px solid var(--cizgi);padding-top:16px;display:grid;gap:10px}
+.sec.d{border-color:var(--iyi);background:#dff5ec}.sec.y{border-color:var(--kotu);background:#fdeceb}.sec em{font-style:normal;font-weight:700;font-size:14px;margin-left:auto}.sk.resim .sec em{margin:0}
+.d em{color:var(--iyi)}.y em{color:var(--kotu)}
+.cozum{background:var(--acik);border-radius:12px;padding:10px 14px}
+.secili{background:var(--acik);border-color:var(--ana)}
+@media(max-width:620px){.sk.yan{grid-template-columns:repeat(2,minmax(0,1fr))}.ust{gap:7px}.ust h1{font-size:18px}.ust button{padding:0 9px;font-size:15px}#saat{font-size:17px;padding:9px 8px}.sk.resim button,.sk.resim .sec{font-size:14px}.kart{padding:16px}th,td{padding:6px 12px}.sk.yan:not(.resim) button,.sk.yan:not(.resim) .sec{padding:8px;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="ana"></main>
+<dialog id="pen"><div id="penic"></div></dialog>
+<script src="bos-sorular.js"></script>
+<script>
+const $=i=>document.getElementById(i),ana=$('ana'),pen=$('pen');
+/* kayıt: aktif = yarım kalan sınav, sonuc = son sonuçlar */
+let K={aktif:null,sonuc:{}};
+try{K=Object.assign(K,JSON.parse(localStorage.getItem('bos2')||'{}'))}catch(e){}
+const yaz=()=>{try{localStorage.setItem('bos2',JSON.stringify(K))}catch(e){}};
+const deneme=id=>DENEMELER.find(d=>d.id==id);
+/* seçilen bölümün sorularını sıraya dizer, her soru kalıcı bir ad taşır: tr1, mat7 */
+const sorular=(d,b)=>d.bolumler.filter(x=>b=='tum'||x.id==b).flatMap(x=>x.sorular.map((s,i)=>({...s,ad:x.id+(i+1),ders:x.ad})));
+const sure=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+const HARF='ABCD';
+let saat=0;
+function goster(html){clearInterval(saat);ana.innerHTML=html;scrollTo(0,0);const h=ana.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function pencere(html){$('penic').innerHTML=html;if(!pen.open)pen.showModal()}
+const kapat=()=>{if(pen.open)pen.close()};
+
+/* ---- liste ---- */
+function liste(){
+  goster(`<a class="dugme" href="index.html" style="justify-self:start">← Ana sayfa</a><h1>BÖS Hazırlık</h1>
+  ${DENEMELER.map(d=>{const n=sorular(d,'tum').length,s=K.sonuc[d.id+'-tum'],y=K.aktif&&K.aktif.id==d.id;
+    return `<button class="sinav" data-id="${d.id}"><span><b>${d.ad}</b><span class="soluk">${n} soru · ${d.bolumler.map(x=>x.ad).join(', ')}</span></span><span class="soluk">${y?'Yarım kaldı':s?`Son: ${s.d}/${s.n}`:''} →</span></button>`}).join('')}
+  <p class="soluk">Sorular bu site için yazılmıştır, okulun sınavı değildir.</p>`);
+  for(const b of ana.querySelectorAll('[data-id]'))b.onclick=()=>detay(b.dataset.id)}
+
+/* ---- başlangıç ---- */
+function detay(id){const d=deneme(id),a=K.aktif&&K.aktif.id==id?K.aktif:null,ad=b=>b=='tum'?'Tüm deneme':d.bolumler.find(x=>x.id==b).ad;
+  goster(`<button id="geri" style="justify-self:start">← Denemeler</button><h1>${d.ad}</h1>
+  ${a?`<section class="kart"><h2>Yarım kalan sınavın var</h2><p>${ad(a.b)} · ${Object.keys(a.cev).length}/${sorular(d,a.b).length} soru işaretli</p><button class="asil" id="devam">Kaldığım yerden devam et</button></section>`:''}
+  <section class="kart"><h2>${a?'Yeniden başla':'Sınava başla'}</h2>
+  <ul class="konular"><li>Her sorunun tek doğru cevabı var.</li><li>Cevabını istediğin zaman değiştirebilirsin.</li><li>Doğrular sınav bitince görünür.</li></ul>
+  <button class="asil" data-b="tum">Tüm deneme · ${sorular(d,'tum').length} soru, ${sorular(d,'tum').length} dakika</button>
+  <div class="dizi">${d.bolumler.map(x=>`<button data-b="${x.id}">${x.ad}<br>${x.sorular.length} soru</button>`).join('')}</div></section>`);
+  $('geri').onclick=liste;if(a)$('devam').onclick=sinav;
+  for(const b of ana.querySelectorAll('[data-b]'))b.onclick=()=>{const bas=()=>{K.aktif={id,b:b.dataset.b,i:0,cev:{},kalan:sorular(d,b.dataset.b).length*60};yaz();kapat();sinav()};
+    if(!a)return bas();
+    pencere('<h2>Yarım kalan sınav silinsin mi?</h2><p>Yeni sınava başlarsan önceki işaretlerin silinir.</p><div class="dizi"><button id="p1">Vazgeç</button><button class="asil" id="p2">Yeni sınava başla</button></div>');$('p1').onclick=kapat;$('p2').onclick=bas}}
+
+/* ---- seçenekler: hem sınavda hem incelemede ---- */
+function siklar(q,cev,ince){const res=typeof q.s[0]=='object',kisa=!res&&q.s.every(x=>x.length<4);
+  return `<div class="sk ${res?'yan resim':kisa?'yan':''}" ${ince?'':'role="group" aria-label="Cevap seçenekleri"'}>${q.s.map((x,i)=>{
+    const ic=`<span class="h">${HARF[i]}</span>${res?`<span class="c">${x.c}</span>${x.y}`:`<span>${x}</span>`}`;
+    if(!ince)return `<button data-s="${i}" aria-pressed="${cev===i}">${ic}</button>`;
+    const d=i==q.a,y=cev===i&&!d;return `<div class="sec ${d?'d':y?'y':''}">${ic}${d?`<em>${cev===i?'Doğru bildin':'Doğru cevap'}</em>`:y?'<em>Senin cevabın</em>':''}</div>`}).join('')}</div>`}
+const govde=q=>`${q.m?`<div class="metin">${q.m[2]||''}<h3>${q.m[0]}</h3>${q.m[1]}</div>`:''}${q.g?`<div class="gorsel">${q.g}</div>`:''}<p class="t">${q.t}</p>`;
+
+/* ---- sınav ---- */
+function sinav(){const a=K.aktif;if(!a)return liste();const d=deneme(a.id),L=sorular(d,a.b);
+  const git=i=>{a.i=Math.max(0,Math.min(L.length-1,i));yaz();kapat();ciz()};
+  const bos=()=>L.filter(q=>a.cev[q.ad]==null).length;
+  const bitirSor=()=>{const n=bos();pencere(`<h2>Sınavı bitir</h2><p>${n?`<b>${n} soru boş.</b> Dönüp tekrar bakabilirsin.`:'Bütün soruları işaretledin. İstersen bir kez daha kontrol et.'}</p><div class="dizi"><button id="p1">Sorulara dön</button><button class="asil" id="p2">Bitir, sonucu gör</button></div>`);$('p1').onclick=()=>n?git(L.findIndex(q=>a.cev[q.ad]==null)):kapat();$('p2').onclick=bitir};
+  function bitir(){kapat();const r={id:a.id,b:a.b,cev:a.cev,n:L.length,d:L.filter(q=>a.cev[q.ad]===q.a).length,t:Date.now()};K.sonuc[a.id+'-'+a.b]=r;K.aktif=null;yaz();sonuc(r)}
+  function harita(){let i=0;pencere(`<h2>Sorular</h2><p>${L.length-bos()} soru işaretli, ${bos()} soru boş.</p>${d.bolumler.filter(x=>a.b=='tum'||x.id==a.b).map(x=>`<h3>${x.ad}</h3><div class="harita">${x.sorular.map(()=>{const n=i++,q=L[n];return `<button data-i="${n}" class="${a.cev[q.ad]!=null?'dolu':''}" ${n==a.i?'aria-current="true"':''} aria-label="Soru ${n+1}, ${a.cev[q.ad]!=null?'işaretli':'boş'}">${n+1}</button>`}).join('')}</div>`).join('')}<div class="dizi"><button id="p1">Kapat</button><button class="asil" id="p2">Sınavı bitir</button></div>`);
+    for(const b of pen.querySelectorAll('[data-i]'))b.onclick=()=>git(+b.dataset.i);$('p1').onclick=kapat;$('p2').onclick=bitirSor}
+  function ciz(){const q=L[a.i],son=a.i==L.length-1;
+    goster(`<header class="ust"><button id="cik" aria-label="Ara ver" title="Ara ver">×</button><div><h1>Soru ${a.i+1} / ${L.length}</h1><span class="soluk">${q.ders}</span></div><button id="har">Sorular</button><strong id="saat" role="timer" aria-label="Kalan süre"></strong></header>
+    <div class="cubuk"><i style="width:${(a.i+1)/L.length*100}%"></i></div>
+    <section class="soru">${govde(q)}</section><section class="siklar">${siklar(q,a.cev[q.ad])}</section>
+    <nav class="alt" aria-label="Sorular arasında geçiş"><div><button id="on" class="geri" ${a.i?'':'disabled'}>← Geri</button><button id="ile" class="asil">${son?'Bitir':'İleri →'}</button></div></nav>`);
+    for(const b of ana.querySelectorAll('[data-s]'))b.onclick=()=>{const s=+b.dataset.s;if(a.cev[q.ad]===s)delete a.cev[q.ad];else a.cev[q.ad]=s;yaz();for(const o of ana.querySelectorAll('[data-s]'))o.setAttribute('aria-pressed',a.cev[q.ad]===+o.dataset.s)};
+    $('on').onclick=()=>git(a.i-1);$('ile').onclick=()=>son?bitirSor():git(a.i+1);$('har').onclick=harita;
+    $('cik').onclick=()=>{pencere('<h2>Ara vermek ister misin?</h2><p>İşaretlerin kaydedilir, süre durur. Sonra kaldığın yerden devam edersin.</p><div class="dizi"><button id="p1">Sınava dön</button><button class="asil" id="p2">Ara ver</button></div>');$('p1').onclick=kapat;$('p2').onclick=()=>{kapat();yaz();detay(a.id)}};
+    const tik=()=>{const e=$('saat');if(!e)return;e.textContent=a.kalan>0?sure(a.kalan):'Süre bitti';e.classList.toggle('az',a.kalan<=300)};tik();
+    /* sayfa arkadayken süre durur */
+    let son1=Date.now();saat=setInterval(()=>{const n=Date.now(),g=Math.round((n-son1)/1000);if(document.hidden){son1=n;return}if(g<1)return;son1=n;if(a.kalan<=0)return;a.kalan=Math.max(0,a.kalan-Math.min(g,2));if(a.kalan%5==0)yaz();tik();
+      if(!a.kalan){yaz();pencere('<h2>Süre bitti</h2><p>Gerçek sınavda burada kalem bırakılır.</p><div class="dizi"><button id="p1">Yine de tamamla</button><button class="asil" id="p2">Sonucu gör</button></div>');$('p1').onclick=kapat;$('p2').onclick=bitir}},500)}
+  ciz()}
+
+/* ---- sonuç ---- */
+function sonuc(r){const d=deneme(r.id),L=sorular(d,r.b),kotu=L.filter(q=>r.cev[q.ad]!==q.a),B=d.bolumler.filter(x=>r.b=='tum'||x.id==r.b);
+  const ozet=S=>{const d=S.filter(q=>r.cev[q.ad]===q.a).length,b=S.filter(q=>r.cev[q.ad]==null).length;return {d,b,y:S.length-d-b,n:S.length}};
+  const dersOzet=B.map(x=>({ad:x.ad,...ozet(L.filter(q=>q.ders==x.ad))})),G=ozet(L);
+  const say=x=>`<tr><td>${x.ad}</td><td>${x.d}</td><td>${x.y}</td><td>${x.b}</td></tr>`;
+  /* halka: çevre 100 birim, her dilim kendi payı kadar */
+  let bas=0;const yay=(n,renk)=>{const p=n/G.n*100,k=p>0&&p<100?.8:0,s=n?`<circle cx="60" cy="60" r="50" pathLength="100" stroke="var(--${renk})" stroke-dasharray="${Math.max(p-k,.4)} 100" stroke-dashoffset="${-bas}"/>`:'';bas+=p;return s};
+  const grafik=`<div class="grafik"><div class="halka"><svg viewBox="0 0 120 120" role="img" aria-label="${G.d} doğru, ${G.y} yanlış, ${G.b} boş"><g transform="rotate(-90 60 60)">${yay(G.d,'d')}${yay(G.y,'y')}${yay(G.b,'b')}</g></svg><p class="puan">${r.d}<small>/ ${r.n} doğru</small></p></div>
+  <div class="cubuklar">${dersOzet.map(x=>`<div><p>${x.ad}<span>${x.d}/${x.n}</span></p><div class="dilim" aria-hidden="true">${[['rd',x.d],['ry',x.y],['rb',x.b]].map(([c,n])=>n?`<i class="${c}" style="flex:${n}">${n}</i>`:'').join('')}</div></div>`).join('')}</div></div>`;
+  const konu={};for(const q of kotu)(konu[q.ders]=konu[q.ders]||new Set).add(q.k);
+  goster(`<h1>${d.ad} bitti</h1><section class="kart">${grafik}
+  <table class="dagilim"><thead><tr><th>Ders</th><th><i class="rd"></i>Doğru</th><th><i class="ry"></i>Yanlış</th><th><i class="rb"></i>Boş</th></tr></thead><tbody>${dersOzet.map(say).join('')}</tbody></table>
+  ${kotu.length?`<h2>Tekrar bakılacak konular</h2><ul class="konular">${Object.entries(konu).map(([k,v])=>`<li><b>${k}:</b> ${[...v].join(', ')}</li>`).join('')}</ul>`:'<h2>Hepsi doğru, tebrikler!</h2>'}
+  <div class="dizi"><button id="p1">Denemeler</button><button id="p2" class="asil">Yeniden çöz</button></div></section>
+  <section class="kart"><h2>Cevapları incele</h2><div class="dizi"><button id="f1">Yanlış ve boşlar (${kotu.length})</button><button id="f2">Tüm sorular (${L.length})</button></div><div id="inc" style="display:grid;gap:22px"></div></section>`);
+  const f=hep=>{$('f1').classList.toggle('secili',!hep);$('f2').classList.toggle('secili',hep);
+    $('inc').innerHTML=(hep?L:kotu).map(q=>{const c=r.cev[q.ad];return `<article class="ink"><h3>${q.ders} · Soru ${L.indexOf(q)+1} <span class="soluk">${q.k}${c==null?' · boş':''}</span></h3>${govde(q)}${siklar(q,c,true)}<p class="cozum">${q.c}</p></article>`}).join('')||'<p>Yanlış ya da boş sorun yok.</p>'};
+  $('f1').onclick=()=>f(false);$('f2').onclick=()=>f(true);f(!kotu.length);
+  $('p1').onclick=liste;$('p2').onclick=()=>detay(r.id)}
+liste();
+</script></body></html>
