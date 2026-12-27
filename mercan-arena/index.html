@@ -40,11 +40,18 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 #gbos{border-color:#414fae!important}#goyun{background:#e2f6f4!important;border-color:#17a09d!important}
 @media(max-height:430px){#giris button{min-height:170px}#giris button svg{width:64px;height:64px}}
 #menu h1{font-size:clamp(40px,11vw,64px);line-height:1;font-weight:800;text-shadow:0 5px 0 var(--deep)}
-#heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#heroes button{background:#0b6f7c;color:#fff;border-radius:20px;padding:6px 6px 12px;border:4px solid transparent;line-height:1.2;font-size:14px}
-#heroes button[aria-pressed=true]{background:var(--coral);border-color:#fff}
-#heroes b{display:block;font-size:20px}#heroes canvas{width:84%;max-width:116px;aspect-ratio:1;display:block;margin:auto}
-#heroes .lock canvas{filter:brightness(.5)}
+#must{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.yv{flex:none;width:50px;height:50px;padding:0;border-radius:50%;background:#fff;color:var(--ink);border:4px solid var(--ink);display:grid;place-items:center}
+#ayb{background:#0b6f7c;color:#fff;border-radius:18px;min-height:46px;padding:4px 18px;font-size:18px;font-weight:800}#yld{display:flex;align-items:center;gap:5px;min-width:50px;justify-content:flex-end;font-size:22px;font-weight:800}
+#heroes{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#kah{flex:1;line-height:1.2;font-size:17px}#kah canvas{display:block;width:100%;max-width:270px;aspect-ratio:1;margin:auto}#kah b{display:block;font-size:32px;line-height:1.1}#kah span{display:block;min-height:42px}#kah.lock canvas{filter:brightness(.4)}
+#isler{display:grid;gap:18px;justify-items:center}#isler .go{width:100%;max-width:380px;min-height:72px;font-size:36px;line-height:1;border-radius:26px}#isler .go:disabled{background:#9fb3b8;box-shadow:0 6px 0 #6f868c;font-size:24px}
+#kucuk{display:flex;justify-content:center;gap:44px}#kucuk button{background:none;color:#fff;padding:0;width:120px;display:grid;justify-items:center;gap:4px;font-size:18px;font-weight:800;line-height:1.2}#kucuk i{width:66px;height:66px;border-radius:22px;background:#fff;border:4px solid var(--ink);display:grid;place-items:center}#kucuk .snb{background:none!important;color:#fff;box-shadow:none;animation:none}#kucuk .snb i{background:var(--sun);animation:pu .7s infinite alternate}
+#ayar{position:fixed;inset:0;z-index:3;background:#04323acc;display:grid;place-items:center;padding:16px;overflow-y:auto}#ayar[hidden]{display:none}
+#ayar section{width:100%;max-width:460px;background:#0b6f7c;border:4px solid #fff;border-radius:28px;padding:18px;display:grid;gap:12px;text-align:center;color:#fff}#ayar h2{margin:0;font-size:24px;line-height:1.1;font-weight:800}
+#ayar #grades,#ayar #ders{margin:0}#ayar #grades button:not([aria-pressed=true]),#ayar #ders button:not([aria-pressed=true]){background:#07525f}#ayar #ders{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-height:640px) and (orientation:portrait){#menu h1{font-size:36px}#kah canvas{max-width:190px}#menu .in{gap:8px}#isler{gap:14px}#isler .go{min-height:62px}#kucuk i{width:54px;height:54px}}
+@media(max-height:480px) and (orientation:landscape){#menu .in{display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;max-width:820px}#must{grid-column:1/-1}#menu h1{display:none}#kah canvas{max-width:170px}#kah span{min-height:0}#isler{gap:12px}}
 #ders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#ders button{border-radius:14px;background:#0b6f7c;color:#fff;font-weight:800;font-size:15px;padding:0}#ders button[aria-pressed=true]{background:#fff;color:var(--ink)}#grades{display:flex;gap:8px;justify-content:center}
 #grades button{flex:1;max-width:150px;border-radius:14px;background:#0b6f7c;color:#fff;font-weight:800}
 #grades button[aria-pressed=true]{background:#fff;color:var(--ink)}
@@ -55,17 +62,18 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 <button id="goyun"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0c8f97"/><g fill="none" stroke="#143642" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M32 53V20M32 42 18 32V21M32 36 46 27V17"/></g><g fill="none" stroke="#ff6b6b" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 53V20M32 42 18 32V21M32 36 46 27V17"/></g></svg><b>Mercan Arena</b><small>Oyun</small></button>
 </div></div></div>
 <div id="menu" class="scr"><div class="in">
+<div id="must"><button class="yv" id="anas" aria-label="Ana sayfa"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12L12 4l9 8M6 10v10h12V10"/></svg></button><button id="ayb"></button><span id="yld"></span></div>
 <h1>Mercan Arena</h1>
-<div id="heroes"></div>
-<div id="grades"></div><div id="ders"></div>
-<div class="two"><button class="go" id="play">Haritaya git</button><button class="alt" id="freeb">Serbest oyun</button><button class="alt" id="dlb">Dolabım</button><button class="alt" id="learn">Nasıl oynanır?</button><button class="alt" id="anas">Ana sayfa</button></div>
-<p id="how">Soldaki oklarla yürü, sağdaki düğmeyle gittiğin yöne ateş et.<br>Bilgisayarda: ok tuşları, boşluk ve E.</p>
-<p id="total"></p>
-</div></div>
+<div id="heroes"><button class="yv" id="onc" aria-label="Önceki kahraman"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4L7 12l8 8"/></svg></button><div id="kah"><canvas width="480" height="480"></canvas><b></b><span></span></div><button class="yv" id="snr" aria-label="Sonraki kahraman"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<div id="isler"><button class="go" id="play">Oyna!</button>
+<div id="kucuk"><button id="dlb"><i><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#143642" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6L4 12l4 8 4-2v16h16V18l4 2 4-8-10-6q-6 6-12 0z" fill="#ff5e6c"/></g></svg></i><span id="dlbt">Dolabım</span></button><button id="freeb"><i><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M22 3L8 23h10l-2 14 15-21H21z" fill="#ffc928" stroke="#143642" stroke-width="3" stroke-linejoin="round"/></svg></i>Serbest oyun</button></div></div>
+</div>
+<div id="ayar" hidden><section role="dialog" aria-label="Ayarlar"><h2>Kaçıncı sınıfsın?</h2><div id="grades"></div><h2>Hangi ders?</h2><div id="ders"></div>
+<button class="go" id="ayk">Tamam</button><button class="alt" id="learn">Nasıl oynanır?</button><p id="how">Soldaki oklarla yürü, sağdaki düğmeyle ateş et. Bilgisayarda: ok tuşları, boşluk ve E.</p><p id="total"></p></section></div></div>
 
 <style>
 #map{background:#07525f;color:#fff}#map header{position:sticky;top:0;z-index:2;background:#07525f;display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:680px;margin:auto}
-#map h1{margin:0;flex:1;font-size:30px;line-height:1.1;font-weight:800}#map header .alt{padding:6px 16px}#mst{font-size:15px;text-align:right}
+#map h1{margin:0;flex:1;font-size:30px;line-height:1.1;font-weight:800}#map header .alt{padding:6px 16px}#mst{font-size:15px;text-align:right}#dlm{white-space:nowrap}@media(max-width:520px){#map h1{position:absolute;opacity:0;pointer-events:none}#map header{justify-content:space-between}}
 .wd{padding:14px max(16px,calc(50vw - 324px)) 22px}.wd h2{margin:0;font-size:24px;font-weight:800;display:flex;align-items:center;gap:10px}.wd h2 svg{width:44px;height:44px}
 .rt{position:relative;height:260px;margin-top:6px}.rt>svg{position:absolute;inset:0;width:100%;height:100%}
 .nd{position:absolute;width:68px;margin-left:-34px;padding:0;background:none;color:#fff;text-align:center;font-size:13px;line-height:1.15}
@@ -1028,19 +1036,24 @@ function over(){$('tip').hidden=true;if(G.lv){const l=G.lv;G.mode='over';const c
   card(`<h2>${rec?'Yeni rekor: ':''}${G.round}. tura ulaştın</h2><p>${G.stars} yıldız kazandın</p>${repH()}<div class="two"><button class="go" id="again">Tekrar oyna</button><button class="alt" id="home">Kahraman seç</button></div>`);
   $('again').onclick=()=>{$('ov').hidden=true;start()};$('home').onclick=menu}
 function pause(){if(G.mode!='play')return;G.mode='pause';card('<h2>Mola</h2><div class="two"><button class="go" id="res">Devam et</button><button class="alt" id="fin">Bitir, sonucu gör</button></div>');$('res').onclick=resume;$('fin').onclick=over}
-function menuDraw(t){for(const b of $('heroes').children){const i=+b.dataset.i,c=b.firstChild.getContext('2d'),on=i==save.hero;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,240,240);const sp=on&&sapka(),z=sp?1.75:2.3;c.translate(120,(sp?158:128)-(on&&!calm?Math.abs(Math.sin(t*5))*16:0));c.scale(z,z);on?giydir(c,i,t,Math.sin(t*.8+i),.2):HERO[i].draw(c,t*.35,Math.sin(t*.8+i),.2)}}
-const dlY=()=>{for(const i of['dlb','dlm']){$(i).textContent='Dolabım'+(save.sn.length?` (${save.sn.length})`:'');$(i).classList.toggle('snb',save.sn.length>0)}};
+/* menüde tek kahraman görünür: bak = bakılan, save.hero = oynanan. Kilitli olana bakılır ama oynanmaz */
+let bak=0;const KSIRA=[...HERO.keys()].sort((a,b)=>HERO[a].need-HERO[b].need);
+function menuDraw(t){const c=document.querySelector('#kah canvas').getContext('2d'),on=bak==save.hero;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,240,240);c.fillStyle='#0003';c.beginPath();c.ellipse(120,226,46,8,0,0,7);c.fill();const sp=on&&sapka(),z=sp?1.95:2.5;c.translate(120,(sp?152:132)-(calm?0:Math.abs(Math.sin(t*4))*14));c.scale(z,z);const bx=Math.sin(t*.8);on?giydir(c,bak,t,bx,.2):HERO[bak].draw(c,t*.35,bx,.2)}
+function kahGoster(){const h=HERO[bak],l=!opn(bak),k=$('kah');k.className=l?'lock':'';k.children[1].textContent=h.n;k.children[2].textContent=l?h.need+' yıldızda açılır':h.d;$('play').disabled=l;$('play').textContent=l?'Daha kilitli':'Oyna!';if(!l&&save.hero!=bak){save.hero=bak;store()}menuDraw(.2)}
+const cevir=y=>{bak=KSIRA[(KSIRA.indexOf(bak)+y+KSIRA.length)%KSIRA.length];kahGoster()};
+const DERS=[['mat','Matematik'],['tr','Türkçe'],['en','İngilizce'],['mix','Karışık']];
+const dlY=()=>{for(const i of['dlb','dlm']){$(i=='dlb'?'dlbt':i).textContent='Dolabım'+(save.sn.length?` (${save.sn.length})`:'');$(i).classList.toggle('snb',save.sn.length>0)}};
 function menu(){G={bots:[],mode:'menu',freeze:0};$('map').hidden=$('ov').hidden=$('hud').hidden=$('sup').hidden=$('fire').hidden=$('tip').hidden=true;$('msg').textContent='';$('menu').hidden=false;if(!opn(save.hero))save.hero=0;
-  const ord=[...HERO.keys()].sort((a,b)=>HERO[a].need-HERO[b].need);
-  $('heroes').innerHTML=ord.map(i=>{const h=HERO[i],l=!opn(i);return`<button data-i="${i}" class="${l?'lock':''}" aria-pressed="${i==save.hero}" ${l?'disabled':''}><canvas width="240" height="240"></canvas><b>${h.n}</b>${l?h.need+' yıldızda açılır':h.d}</button>`}).join('');
-  [...$('heroes').children].forEach(b=>b.onclick=()=>{save.hero=+b.dataset.i;store();menu()});menuDraw(.2);
+  bak=save.hero;kahGoster();$('ayb').textContent=`${save.grade}. sınıf, ${DERS.find(d=>d[0]==(save.ders||'mat'))[1]}`;$('yld').innerHTML=`<svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6.500 13.500 15 2-11 10.500 2.700 15L24 37l-13.200 7 2.700-15-11-10.500 15-2z" fill="#ffc928" stroke="#143642" stroke-width="4" stroke-linejoin="round"/></svg>${save.stars}`;$('yld').setAttribute('aria-label',save.stars+' yıldız');
   $('grades').innerHTML=[1,2,3].map(g=>`<button aria-pressed="${g==save.grade}">${g}. sınıf</button>`).join('');[...$('grades').children].forEach((b,i)=>b.onclick=()=>{save.grade=i+1;store();menu()});
-  $('ders').innerHTML=[['mat','Matematik'],['tr','Türkçe'],['en','İngilizce'],['mix','Karışık']].map(([k,a])=>`<button data-k="${k}" aria-pressed="${k==(save.ders||'mat')}">${a}</button>`).join('');for(const b of $('ders').children)b.onclick=()=>{save.ders=b.dataset.k;store();menu()};
-  dlY();$('total').textContent=save.stars?`Toplam ${save.stars} yıldız, en iyi ${save.best}. tur`:''}
+  $('ders').innerHTML=DERS.map(([k,a])=>`<button data-k="${k}" aria-pressed="${k==(save.ders||'mat')}">${a}</button>`).join('');for(const b of $('ders').children)b.onclick=()=>{save.ders=b.dataset.k;store();menu()};
+  dlY();$('total').textContent=save.stars?`Toplam ${save.stars} yıldız${save.best?`, serbest oyunda en iyi ${save.best}. tur`:''}`:''}
 const icon=()=>$('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M3 9h4l6-5v16l-6-5H3z"/><path fill="none" d="${save.mute?'M16 9l6 6M22 9l-6 6':'M16 8q4 4 0 8M19 5q7 7 0 14'}"/></svg>`;
 
 /* ---------- kontroller ---------- */
-$('play').onclick=()=>{wake();openMap()};$('mback').onclick=menu;$('dlb').onclick=()=>{wake();dolap(menu)};$('dlm').onclick=()=>{wake();dolap(()=>{$('ov').hidden=true;dlY()})};$('freeb').onclick=()=>{wake();$('freeb').blur();start()};$('learn').onclick=()=>{wake();$('learn').blur();start(true)};
+$('play').onclick=()=>{wake();openMap()};$('mback').onclick=menu;$('dlb').onclick=()=>{wake();dolap(menu)};$('dlm').onclick=()=>{wake();dolap(()=>{$('ov').hidden=true;dlY()})};$('onc').onclick=()=>{wake();cevir(-1)};$('snr').onclick=()=>{wake();cevir(1)};$('ayb').onclick=()=>{$('ayar').hidden=false;$('ayk').focus()};$('ayk').onclick=()=>{$('ayar').hidden=true;$('ayb').focus()};$('ayar').onclick=e=>{if(e.target==$('ayar'))$('ayk').onclick()};
+{let x0=null;const k=$('kah');k.addEventListener('pointerdown',e=>x0=e.clientX);k.addEventListener('pointerup',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>36)cevir(e.clientX<x0?1:-1);x0=null})}
+$('freeb').onclick=()=>{wake();$('freeb').blur();start()};$('learn').onclick=()=>{$('ayar').hidden=true;wake();$('learn').blur();start(true)};
 /* açılış ekranı: sınav mı oyun mu. #oyun ile gelinirse atlanır */
 const giris=ac=>{$('giris').hidden=!ac;$('menu').inert=ac};
 $('gbos').onclick=()=>{location.href='bos.html'};$('goyun').onclick=()=>{wake();giris(false)};$('anas').onclick=()=>giris(true);giris(location.hash!='#oyun');
