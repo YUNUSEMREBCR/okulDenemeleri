@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <title>BÖS Hazırlık</title>
-<meta name="claude:search" content="Second-grade practice exams in Turkish. A child picks an exam or one subject, answers four-option questions with pictures against a clock, moves freely between questions, and sees the score, weak topics and explanations only after finishing. Plain exam-paper look with a blue question box and green answer box. Also: deneme sınavı, 2. sınıf Türkçe, matematik, hayat bilgisi.">
+<meta name="claude:search" content="Second-grade practice exams in Turkish. A child picks an exam or one subject, answers three-option questions with pictures against a clock, moves freely between questions, and sees the score, weak topics and explanations only after finishing. Plain exam-paper look with a blue question box and green answer box. Also: deneme sınavı, 2. sınıf Türkçe, matematik, hayat bilgisi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="2. sınıf Türkçe, matematik ve hayat bilgisi deneme sınavları">
 <link rel="icon" href="simge.svg">
@@ -54,7 +54,7 @@ svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
 .satir{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center}.satir span{display:grid;justify-items:center;font-size:16px;color:var(--bas)}.satir i{font-style:normal;font-size:40px;line-height:1.25}
 .liste{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:18px;color:var(--bas);justify-self:start}.liste b{display:inline-block;min-width:38px}
 table{border-collapse:collapse;font-size:18px;color:var(--bas)}th,td{border:1.5px solid #9fb0d8;padding:6px 18px;text-align:left}th{background:var(--acik)}
-.sk{display:grid;gap:8px}.sk.yan{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sk{display:grid;gap:8px}.sk.yan{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sk button,.sk .sec{width:100%;justify-content:flex-start;text-align:left;gap:12px;font-size:18px;font-weight:600;min-height:58px;border:2px solid #9ac9b9;border-radius:14px;background:#fff;padding:8px 14px;display:flex;align-items:center;color:var(--bas);line-height:1.35}
 .sk .h{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #165f4a;display:grid;place-items:center;font-weight:800;font-size:16px}
 .sk.resim button,.sk.resim .sec{flex-direction:column;justify-content:flex-start;text-align:center;font-size:15px;gap:6px;padding:10px 6px}
@@ -94,23 +94,24 @@ dialog>div{display:grid;gap:14px}
 .d em{color:var(--iyi)}.y em{color:var(--kotu)}
 .cozum{background:var(--acik);border-radius:12px;padding:10px 14px}
 .secili{background:var(--acik);border-color:var(--ana)}
-@media(max-width:620px){.sk.yan{grid-template-columns:repeat(2,minmax(0,1fr))}.sk.resim button,.sk.resim .sec{font-size:14px}.kart{padding:16px}th,td{padding:6px 12px}.sk.yan:not(.resim) button,.sk.yan:not(.resim) .sec{padding:8px;gap:8px}}
+@media(max-width:620px){.sk.resim button,.sk.resim .sec{font-size:14px}.kart{padding:16px}th,td{padding:6px 12px}.sk.yan:not(.resim) button,.sk.yan:not(.resim) .sec{padding:8px;gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <main id="ana"></main>
 <dialog id="pen"><div id="penic"></div></dialog>
-<script src="bos-sorular.js"></script>
+<script src="bos-sorular.js?v=3s"></script>
 <script>
 const $=i=>document.getElementById(i),ana=$('ana'),pen=$('pen');
 /* kayıt: aktif = yarım kalan sınav, sonuc = son sonuçlar */
 let K={aktif:null,sonuc:{}};
-try{K=Object.assign(K,JSON.parse(localStorage.getItem('bos2')||'{}'))}catch(e){}
-const yaz=()=>{try{localStorage.setItem('bos2',JSON.stringify(K))}catch(e){}};
+/* bos2: dört şıklı eski sürüm. Sonuçları kalır, yarım sınavı kalmaz çünkü şıkların yeri değişti */
+try{const y=localStorage.getItem('bos3'),e=JSON.parse(localStorage.getItem('bos2')||'{}');K=Object.assign(K,y?JSON.parse(y):{sonuc:e.sonuc||{}})}catch(e){}
+const yaz=()=>{try{localStorage.setItem('bos3',JSON.stringify(K))}catch(e){}};
 const deneme=id=>DENEMELER.find(d=>d.id==id);
 /* seçilen bölümün sorularını sıraya dizer, her soru kalıcı bir ad taşır: tr1, mat7 */
 const sorular=(d,b)=>d.bolumler.filter(x=>b=='tum'||x.id==b).flatMap(x=>x.sorular.map((s,i)=>({...s,ad:x.id+(i+1),ders:x.ad})));
 const sure=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
-const HARF='ABCD';
+const HARF='ABC';
 let saat=0;
 function goster(html,sinavda=false){clearInterval(saat);document.documentElement.classList.toggle('sinavda',sinavda);ana.innerHTML=html;scrollTo(0,0);const h=ana.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 function pencere(html){$('penic').innerHTML=html;if(!pen.open)pen.showModal()}
@@ -176,7 +177,7 @@ function sonuc(r){const d=deneme(r.id),L=sorular(d,r.b),kotu=L.filter(q=>r.cev[q
   let bas=0;const yay=(n,renk)=>{const p=n/G.n*100,k=p>0&&p<100?.8:0,s=n?`<circle cx="60" cy="60" r="50" pathLength="100" stroke="var(--${renk})" stroke-dasharray="${Math.max(p-k,.4)} 100" stroke-dashoffset="${-bas}"/>`:'';bas+=p;return s};
   const grafik=`<div class="grafik"><div class="halka"><svg viewBox="0 0 120 120" role="img" aria-label="${G.d} doğru, ${G.y} yanlış, ${G.b} boş"><g transform="rotate(-90 60 60)">${yay(G.d,'d')}${yay(G.y,'y')}${yay(G.b,'b')}</g></svg><p class="puan">${r.d}<small>/ ${r.n} doğru</small></p></div>
   <div class="cubuklar">${dersOzet.map(x=>`<div><p>${x.ad}<span>${x.d}/${x.n}</span></p><div class="dilim" aria-hidden="true">${[['rd',x.d],['ry',x.y],['rb',x.b]].map(([c,n])=>n?`<i class="${c}" style="flex:${n}">${n}</i>`:'').join('')}</div></div>`).join('')}</div></div>`;
-  /* her satır bir soru: numara, dört yuvarlak, sonuç işareti */
+  /* her satır bir soru: numara, üç yuvarlak, sonuç işareti */
   const satirAnahtar=q=>{const n=L.indexOf(q),c=r.cev[q.ad],dg=c===q.a,im=c==null?['imb','–','boş']:dg?['imd','✓','doğru']:['imy','✗','yanlış'];
     const yuv=[...HARF].map((x,i)=>`<span class="hc ${i==c?(dg?'hd':'hy'):i==q.a?'ha':''}">${x}</span>`).join('');
     return `<button data-git="${n}" aria-label="Soru ${n+1}: ${im[2]}, ${c==null?'':`senin cevabın ${HARF[c]}, `}doğru cevap ${HARF[q.a]}"><b>${n+1}</b>${yuv}<span class="im ${im[0]}">${im[1]}</span></button>`};
