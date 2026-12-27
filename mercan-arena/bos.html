@@ -134,8 +134,8 @@ function detay(id){const d=deneme(id),a=K.aktif&&K.aktif.id==id?K.aktif:null,ad=
   <div class="dizi">${d.bolumler.map(x=>`<button data-b="${x.id}">${x.ad}<br>${x.sorular.length} soru</button>`).join('')}</div></section>`);
   $('geri').onclick=liste;if(a)$('devam').onclick=sinav;
   for(const b of ana.querySelectorAll('[data-b]'))b.onclick=()=>{const bas=()=>{K.aktif={id,b:b.dataset.b,i:0,cev:{},kalan:sorular(d,b.dataset.b).length*60};yaz();kapat();sinav()};
-    if(!a)return bas();
-    pencere('<h2>Yarım kalan sınav silinsin mi?</h2><p>Yeni sınava başlarsan önceki işaretlerin silinir.</p><div class="dizi"><button id="p1">Vazgeç</button><button class="asil" id="p2">Yeni sınava başla</button></div>');$('p1').onclick=kapat;$('p2').onclick=bas}}
+    if(!K.aktif)return bas();
+    pencere(`<h2>Yarım kalan sınav silinsin mi?</h2><p>Yarım kalan: ${deneme(K.aktif.id).ad}. Yeni sınava başlarsan oradaki işaretlerin silinir.</p><div class="dizi"><button id="p1">Vazgeç</button><button class="asil" id="p2">Yeni sınava başla</button></div>`);$('p1').onclick=kapat;$('p2').onclick=bas}}
 
 /* ---- seçenekler: hem sınavda hem incelemede ---- */
 function siklar(q,cev,ince){const res=typeof q.s[0]=='object',kisa=!res&&q.s.every(x=>x.length<4);
