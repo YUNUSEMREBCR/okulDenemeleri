@@ -231,4 +231,6 @@ window.DENEMELER.push({id:'k2d2',ad:'Kitap2 - Deneme 2',bolumler:[
  {k:'Canım ailem',t:'Annemin erkek kardeşinin çocuğu benim neyim olur?',s:['Kuzenim','Dayım','Amcam'],a:0,c:'Annemin erkek kardeşi dayımdır. Dayımın çocuğu kuzenimdir.'},
  {k:'Canım ailem',g:S2.sofra,t:'Hangi cümle ailede <u>iş birliği</u> yapıldığını gösterir?',s:['Bütün işleri annem yapar.','Sofrayı hep birlikte kurup toplarız.','Herkes yalnız kendi işine bakar.'],a:1,c:'İş birliğinde herkes işin bir ucundan tutar.'}
 ]}]});
+/* çizimleri balik-sorular.js de kullanır */
+window.CIZ={svg,yaz,kutu,poli,daire,cizgi,prizma,ucgenP,silindir,kure,kutular,tablo,cerceve,bardak,surahi,sise,yaya,bisYol,bisYasak,dur,blok,dogru,MAVI,YESIL,PEMBE,SARI,MOR};
 }

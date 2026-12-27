@@ -22,6 +22,7 @@ button:disabled{opacity:.45;cursor:default}
 .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;padding:20px;display:grid;gap:14px}
 .sinav{width:100%;text-align:left;justify-content:space-between;gap:12px;padding:20px;border-radius:20px;font-weight:400}
 .sinav b{display:block;font-size:22px;color:var(--bas)}
+.balikli{background:#17878b;border-color:#143642;color:#fff;justify-content:space-between;gap:12px}.balikli b,.sinav.balikli b{color:#fff}.balikli img{object-fit:contain;flex:none}
 .soluk{color:var(--soluk);font-size:15px}
 .dizi{display:flex;flex-wrap:wrap;gap:10px}
 .dizi>*{flex:1 1 150px}
@@ -99,7 +100,7 @@ dialog>div{display:grid;gap:14px}
 </style></head><body>
 <main id="ana"></main>
 <dialog id="pen"><div id="penic"></div></dialog>
-<script src="bos-sorular.js?v=3s"></script>
+<script src="bos-sorular.js?v=4"></script>
 <script>
 const $=i=>document.getElementById(i),ana=$('ana'),pen=$('pen');
 /* kayıt: aktif = yarım kalan sınav, sonuc = son sonuçlar */
@@ -120,6 +121,7 @@ const kapat=()=>{if(pen.open)pen.close()};
 /* ---- liste ---- */
 function liste(){
   goster(`<a class="dugme" href="index.html" style="justify-self:start">← Ana sayfa</a><h1>BÖS Hazırlık</h1>
+  <a class="sinav dugme balikli" href="balik.html"><span><b>Balığı Kurtar</b><span>Yanlış yaptığın konuları balıkla çalış</span></span><img src="kahraman/k3.png" width="64" height="64" alt=""></a>
   ${DENEMELER.map(d=>{const n=sorular(d,'tum').length,s=K.sonuc[d.id+'-tum'],y=K.aktif&&K.aktif.id==d.id;
     return `<button class="sinav" data-id="${d.id}"><span><b>${d.ad}</b><span class="soluk">${n} soru · ${d.bolumler.map(x=>x.ad).join(', ')}</span></span><span class="soluk">${y?'Yarım kaldı':s?`Son: ${s.d}/${s.n}`:''} →</span></button>`}).join('')}
   <p class="soluk">Sorular bu site için yazılmıştır, okulun sınavı değildir.</p>`);
@@ -151,7 +153,7 @@ function sinav(){const a=K.aktif;if(!a)return liste();const d=deneme(a.id),L=sor
   const git=i=>{a.i=Math.max(0,Math.min(L.length-1,i));yaz();kapat();ciz()};
   const bos=()=>L.filter(q=>a.cev[q.ad]==null).length;
   const bitirSor=()=>{const n=bos();pencere(`<h2>Sınavı bitir</h2><p>${n?`<b>${n} soru boş.</b> Dönüp tekrar bakabilirsin.`:'Bütün soruları işaretledin. İstersen bir kez daha kontrol et.'}</p><div class="dizi"><button id="p1">Sorulara dön</button><button class="asil" id="p2">Bitir, sonucu gör</button></div>`);$('p1').onclick=()=>n?git(L.findIndex(q=>a.cev[q.ad]==null)):kapat();$('p2').onclick=bitir};
-  function bitir(){kapat();const r={id:a.id,b:a.b,cev:a.cev,n:L.length,d:L.filter(q=>a.cev[q.ad]===q.a).length,t:Date.now()};K.sonuc[a.id+'-'+a.b]=r;K.aktif=null;yaz();sonuc(r)}
+  function bitir(){kapat();const r={id:a.id,b:a.b,cev:a.cev,n:L.length,d:L.filter(q=>a.cev[q.ad]===q.a).length,t:Date.now(),v:3};K.sonuc[a.id+'-'+a.b]=r;K.aktif=null;yaz();sonuc(r)}
   function harita(){let i=0;pencere(`<h2>Sorular</h2><p>${L.length-bos()} soru işaretli, ${bos()} soru boş.</p>${d.bolumler.filter(x=>a.b=='tum'||x.id==a.b).map(x=>`<h3>${x.ad}</h3><div class="harita">${x.sorular.map(()=>{const n=i++,q=L[n];return `<button data-i="${n}" class="${a.cev[q.ad]!=null?'dolu':''}" ${n==a.i?'aria-current="true"':''} aria-label="Soru ${n+1}, ${a.cev[q.ad]!=null?'işaretli':'boş'}">${n+1}</button>`}).join('')}</div>`).join('')}<div class="dizi"><button id="p1">Kapat</button><button class="asil" id="p2">Sınavı bitir</button></div>`);
     for(const b of pen.querySelectorAll('[data-i]'))b.onclick=()=>git(+b.dataset.i);$('p1').onclick=kapat;$('p2').onclick=bitirSor}
   function ciz(){const q=L[a.i],son=a.i==L.length-1;
@@ -186,7 +188,7 @@ function sonuc(r){const d=deneme(r.id),L=sorular(d,r.b),kotu=L.filter(q=>r.cev[q
   goster(`<h1>${d.ad} bitti</h1><section class="kart">${grafik}
   <table class="dagilim"><thead><tr><th>Ders</th><th><i class="rd"></i>Doğru</th><th><i class="ry"></i>Yanlış</th><th><i class="rb"></i>Boş</th></tr></thead><tbody>${dersOzet.map(say).join('')}</tbody></table>
   ${kotu.length?`<h2>Tekrar bakılacak konular</h2><ul class="konular">${Object.entries(konu).map(([k,v])=>`<li><b>${k}:</b> ${[...v].join(', ')}</li>`).join('')}</ul>`:'<h2>Hepsi doğru, tebrikler!</h2>'}
-  <div class="dizi"><button id="p1">Denemeler</button><button id="p2" class="asil">Yeniden çöz</button></div></section>
+  ${kotu.length?'<a class="dugme balikli" href="balik.html"><b>Yanlışlarını kurtar!</b><img src="kahraman/k3.png" width="44" height="44" alt=""></a>':''}<div class="dizi"><button id="p1">Denemeler</button><button id="p2" class="asil">Yeniden çöz</button></div></section>
   <section class="kart"><h2>Cevap anahtarı</h2>
   <p class="acik"><span><i class="hc hd" style="font-style:normal">A</i>Doğru işaretledin</span><span><i class="hc hy" style="font-style:normal">A</i>Yanlış işaretledin</span><span><i class="hc ha" style="font-style:normal">A</i>Doğrusu buydu</span></p>
   <div class="anahtar">${anahtar}</div><p class="soluk">Soruyu ve çözümünü görmek için satıra dokun.</p></section>

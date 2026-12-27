@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Balığı Kurtar</title>
+<meta name="claude:search" content="Underwater practice game in Turkish for second graders. Every topic missed in a practice exam becomes a fish stuck in a bubble; answering a similar short question frees it. Has a day-by-day sea path to the exam, an aquarium where eggs hatch into fish as topics are learned, gentle hints after a wrong answer and a treasure chest at the end. Also: yanlış defteri, tekrar, akvaryum, 2. sınıf.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yanlış yaptığın konuları balık kurtararak öğren">
+<link rel="icon" href="simge.svg">
+<link rel="apple-touch-icon" href="simge.png"><link rel="manifest" href="uygulama.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mercan Arena">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(font/baloo-2-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(font/baloo-2-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(font/baloo-2-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(font/baloo-2-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+:root{color-scheme:light;--k:#143642;--sari:#ffc928;--kum:#f5dca6}
+html{background:#35c3c1}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;position:fixed;inset:0;overflow:hidden;color:#fff;font:600 19px/1.3 "Baloo 2",system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+#e{background:linear-gradient(#35c3c1,#0a6470 85%);height:100vh;height:100dvh;display:flex;flex-direction:column}
+h1,h2,p{margin:0;font-weight:800;line-height:1.15}h1{font-size:30px;text-shadow:0 3px 0 #0b5560}h1:focus{outline:0}.dar{font-size:23px;white-space:nowrap}
+button,a{font:inherit;font-weight:800;color:var(--k);touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.en{width:100%;max-width:560px;margin-inline:auto;padding-inline:16px}
+.ust{flex:none;display:flex;align-items:center;gap:12px;padding-block:10px 6px}.ust h1{flex:1}
+.yuv{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;border:4px solid var(--k);display:grid;place-items:center;padding:0}
+.orta{flex:1;min-height:0}
+.sari{background:var(--sari);border:0;border-radius:24px;box-shadow:0 6px 0 #c98a00;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:58px;padding:6px 20px;font-size:28px;line-height:1.1;text-align:center}
+.sari:active{transform:translateY(4px);box-shadow:0 2px 0 #c98a00}
+/* kum zemin, üstünde dalga */
+.kum{flex:none;position:relative;background:var(--kum);color:var(--k);padding-block:8px calc(12px + env(safe-area-inset-bottom))}
+.dalga{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:18px;display:block}
+/* ana sayfa */
+.yol{display:block;width:100%;height:100%}
+.uc{display:flex;justify-content:space-around;padding-top:14px}
+.uc>*{display:grid;justify-items:center;gap:2px;width:104px;font-size:17px;font-weight:800;line-height:1.2;color:var(--k);text-decoration:none;background:none;border:0;padding:0}
+.uc i{width:60px;height:60px;border-radius:20px;border:4px solid var(--k);background:#fff;display:grid;place-items:center}
+.kapali i{background:#e9e2cf}
+/* akvaryum */
+.ders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}.ders button{height:46px;border:4px solid var(--k);border-radius:17px;background:#fff;padding:0;font-size:18px}.ders [aria-pressed=true]{background:var(--sari)}
+.akv{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;padding-block:12px 26px}
+.akv button{background:none;border:0;color:#fff;display:grid;justify-items:center;gap:0;padding:4px 0;font-size:17px;line-height:1.15;border-radius:18px}
+.akv svg{width:84px;height:62px}
+/* soru */
+.sahne{display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;padding-block:0 26px}
+.kur{flex:1 1 110px;min-height:92px;max-height:210px;display:block;width:100%}
+.tahta{flex:none;background:#fff;color:var(--k);border:4px solid var(--k);border-radius:24px;padding:12px 14px;display:grid;gap:10px;justify-items:center}
+.tahta h2{font-size:24px;text-align:center}.tahta svg{display:block;width:100%;height:auto;max-height:150px}.tahta svg text{font-family:inherit}
+.cerceve{font-size:20px;font-weight:600;line-height:1.35;text-align:center;background:#eef7f8;border-radius:14px;padding:8px 12px}
+.cerceve s{display:inline-block;width:26px;height:26px;border:3px solid var(--k);border-radius:7px;vertical-align:-6px;background:#fff}
+table{border-collapse:collapse;font-size:18px}th,td{border:2px solid #9cc7cc;padding:3px 16px;text-align:left}
+.sik{flex:none;display:grid;gap:10px}.sik.kisa{grid-template-columns:repeat(3,1fr)}
+.sik button{min-height:54px;border:4px solid var(--k);border-radius:20px;background:#fff;box-shadow:0 5px 0 var(--k);font-size:21px;line-height:1.2;padding:6px 14px;margin-bottom:5px}
+.sik.kisa button{min-height:78px;font-size:34px;border-radius:26px;padding:4px}.sik.kisa.soz button{font-size:23px}.sik svg{display:block;width:100%;height:68px;margin:auto}
+.sik button.y{background:#ffb3bd;box-shadow:0 1px 0 var(--k);transform:translateY(4px)}.sik button.d{background:#12805d;color:#fff}
+.sik button:disabled{cursor:default}.sik.bek button:not(.y):not(.d){opacity:.55}
+.konus{display:flex;align-items:center;gap:10px;min-height:76px}.konus img{flex:none;width:78px;height:70px;object-fit:contain}
+.balon{flex:1;background:#fff;border:4px solid var(--k);border-radius:20px 20px 20px 4px;padding:8px 12px;font-size:18px;line-height:1.2;font-weight:800}
+.konus .sari{flex:1}
+.kalan{display:flex;gap:3px;flex:none}.kalan svg{width:25px;height:19px}
+/* ödül */
+.odul{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding-top:14px}.odul h1{font-size:38px}.odul svg{flex:1 1 0;min-height:0;width:100%;max-height:430px}
+.iki{display:grid;gap:14px;padding-top:4px}.beyaz{min-height:50px;border:4px solid var(--k);border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:21px}
+@keyframes yuz{50%{transform:translateY(-7px)}}.yuz{animation:yuz 3s ease-in-out infinite}
+@keyframes zipla{40%{transform:scale(1.18)}70%{transform:scale(.95)}}.zipla{animation:zipla .5s;transform-origin:center;transform-box:fill-box}
+@keyframes salla{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.salla{animation:salla .22s 2}
+@media(min-width:700px) and (min-height:800px){body{font-size:24px}.en{max-width:680px}.kur{max-height:340px}.tahta{padding:22px}.tahta h2{font-size:34px}.tahta svg{max-height:230px}.cerceve{font-size:27px}.sik button{min-height:78px;font-size:28px}.sik.kisa button{min-height:120px;font-size:48px}.sik.kisa.soz button{font-size:32px}.sik svg{height:100px}.balon{font-size:25px}.konus img{width:110px;height:100px}h1,.dar{font-size:38px}.akv svg{width:128px;height:94px}.akv button{font-size:23px}.kalan svg{width:42px;height:32px}}
+@media(max-height:620px){.tahta{padding:8px 12px;gap:6px}.tahta h2{font-size:21px}.tahta svg{max-height:112px}.sik button{min-height:48px;font-size:19px}.sik.kisa button{min-height:64px}.uc{padding-top:10px}.uc i{width:50px;height:50px}.sahne,.sik{gap:7px}.kur{min-height:78px}}
+@media(max-height:460px){.yol{max-height:none}.kum{padding-block:4px 6px}.uc{display:none}.konus{min-height:56px}.konus img{height:50px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="e"></div>
+<script src="bos-sorular.js?v=4"></script><script src="balik-sorular.js?v=1"></script>
+<script>
+const $=i=>document.getElementById(i),e=$('e'),K='#143642',RENK=['#ff8fa3','#ffc928','#86c8ff','#b79cff','#8fe08f','#ff9f5a'];
+/* kayıt: p konu puanı, kur kurtarılan sınav yanlışları, gun hangi gün kaç tur */
+let B={p:{},kur:{},gun:{},n:0};
+const oku=(a,v)=>{try{return JSON.parse(localStorage.getItem(a))||v}catch(x){return v}};
+B=Object.assign(B,oku('balik',{}));
+const kaydet=()=>{try{localStorage.setItem('balik',JSON.stringify(B))}catch(x){}};
+const gunAd=(d=new Date)=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,bugun=()=>new Date(new Date().setHours(0,0,0,0));
+const KID=Object.keys(KONULAR),konuBul={};for(const i of KID)for(const k of KONULAR[i].k)konuBul[k]=i;
+
+/* ---- sınavdan gelen yanlışlar ---- */
+const UCSIK=Date.UTC(2026,11,27,14,45); /* bundan eski sonuçlar dört şıklıydı, şık sırası tutmaz */
+function sinav(){const son={},R=Object.values(oku('bos3',{}).sonuc||{}).filter(r=>r.cev&&(r.v==3||r.t>UCSIK)).sort((a,b)=>a.t-b.t);
+  for(const r of R){const d=DENEMELER.find(x=>x.id==r.id);if(!d)continue;const cok=r.n-Object.keys(r.cev).length>r.n/2; /* yarısından çoğu boşsa boşları sayma */
+    for(const b of d.bolumler)if(r.b=='tum'||r.b==b.id)b.sorular.forEach((q,i)=>{const c=r.cev[b.id+(i+1)];if(c==null&&cok)return;son[r.id+'-'+b.id+(i+1)]={konu:konuBul[q.k],dogru:c===q.a,t:r.t}})}
+  return son}
+let yan=[],bil={};
+function tara(){yan=[];bil={};for(const [k,x] of Object.entries(sinav())){if(x.dogru)bil[x.konu]=(bil[x.konu]||0)+1;else if(!(B.kur[k]>=x.t))yan.push({k,konu:x.konu})}}
+/* y yumurta, c çatlak, b balık */
+const durum=i=>{const p=(B.p[i]||0)+Math.min(bil[i]||0,2);if(yan.some(x=>x.konu==i))return p?'c':'y';return p>2?'b':p?'c':'y'};
+const karis=L=>L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+/* bugünün balıkları: önce sınav yanlışları, sonra en az çalışılan konular */
+function sec5(){const L=[],gor=new Set;for(const y of karis(yan))if(!gor.has(y.konu)&&L.length<5){gor.add(y.konu);L.push({konu:y.konu,k:y.k})}
+  const say={tr:0,mat:0,hb:0};for(const x of L)say[KONULAR[x.konu].ders]++;
+  const kalan=karis(KID.filter(i=>!gor.has(i)));
+  while(L.length<5){kalan.sort((a,b)=>say[KONULAR[a].ders]-say[KONULAR[b].ders]||(durum(a)=='b')-(durum(b)=='b')||(B.p[a]||0)-(B.p[b]||0));const i=kalan.shift();say[KONULAR[i].ders]++;L.push({konu:i})}
+  return karis(L)}
+
+/* ---- ses ---- */
+let ac;const ses=(L,tip='sine')=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext);if(ac.state=='suspended')ac.resume();L.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type=tip;o.frequency.value=f;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(x){}};
+
+/* ---- çizimler ---- */
+const balik=(r,mutlu=true)=>`<g stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M55 30L77 13q-5 17 0 34z" fill="${r}"/><ellipse cx="34" cy="30" rx="27" ry="21" fill="${r}"/><path d="M40 33q9 1 8 9q-9 2 -13 -4z" fill="#fff" fill-opacity=".55" stroke-width="3"/><circle cx="23" cy="24" r="8" fill="#fff" stroke-width="3"/><path d="${mutlu?'M13 35q7 7 14 1':'M13 39q6 -7 13 -1'}" fill="none" stroke-width="3.500"/></g><circle cx="21" cy="25" r="4" fill="${K}"/>`;
+const YUM='M40 6C56 6 64 26 64 38a24 22 0 0 1 -48 0C16 26 24 6 40 6z';
+const cizDurum=(d,r)=>d=='b'?balik(r):`<path d="${YUM}" fill="#fff3d6" stroke="${K}" stroke-width="4"/>`+(d=='y'?`<g fill="${r}"><circle cx="32" cy="26" r="5"/><circle cx="48" cy="36" r="6"/><circle cx="31" cy="44" r="4"/></g>`:`<path d="M17 32l9 -6 8 7 8 -8 8 8 8 -7 5 5v8a24 22 0 0 1 -46 0z" fill="${K}"/><circle cx="33" cy="41" r="6.500" fill="#fff"/><circle cx="48" cy="41" r="6.500" fill="#fff"/><circle cx="34" cy="41" r="3.200" fill="${K}"/><circle cx="47" cy="41" r="3.200" fill="${K}"/><path d="M17 46l8 5 8 -3 7 4 8 -4 8 3 7 -5a24 18 0 0 1 -46 0z" fill="#fff3d6" stroke="${K}" stroke-width="3.500" stroke-linejoin="round"/>`);
+const yildiz=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -24l7 14 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" fill="#ffc928" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;
+const SANDIK=`<g stroke="${K}" stroke-width="5" stroke-linejoin="round"><path d="M10 46V34q0 -26 26 -26h48q26 0 26 26v12z" fill="#e08a3c"/><path d="M10 46h100v40q0 8 -8 8H18q-8 0 -8 -8z" fill="#c26b28"/><path d="M30 9v85M90 9v85" stroke="#ffc928" stroke-width="9"/><path d="M10 46h100"/><rect x="48" y="38" width="24" height="26" rx="6" fill="#ffc928"/></g><circle cx="60" cy="50" r="4.500" fill="${K}"/>`;
+const ACIK=`<g stroke="${K}" stroke-width="6" stroke-linejoin="round"><path d="M22 74L36 22q3 -12 15 -12h98q12 0 15 12l14 52z" fill="#7d4318"/><path d="M20 86q30 -34 80 -34t80 34z" fill="#ffc928"/><path d="M12 84h176v60q0 12 -12 12H24q-12 0 -12 -12z" fill="#c26b28"/><path d="M46 86v68M154 86v68" stroke="#ffc928" stroke-width="13"/><path d="M12 84h176"/><rect x="84" y="74" width="32" height="38" rx="8" fill="#ffc928"/></g><circle cx="100" cy="92" r="6" fill="${K}"/>`;
+const DALGA='<svg class="dalga" viewBox="0 0 390 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12q60 -18 130 -4t140 -2t120 2V18H0z" fill="#f5dca6"/><path d="M0 12q60 -18 130 -4t140 -2t120 2" fill="none" stroke="#143642" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>';
+const kahraman=i=>`kahraman/k${i}.png`;
+const geri='<button class="yuv" id="geri" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#143642" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4L7 12l8 8"/></svg></button>';
+function goster(h){e.innerHTML=h;const b=e.querySelector('h1');if(b){b.tabIndex=-1;b.focus({preventScroll:true})}}
+
+/* ---- ana sayfa: sınava giden yol ---- */
+const YER=[[82,466],[196,484],[308,448],[322,352],[222,306],[112,284],[64,196],[150,126]],SON=new Date(2027,0,4),BALON=[[118,338],[2,356],[100,346],[114,194],[200,116],[150,170],[112,172],[186,130]]; /* her taş için konuşma balonunun yeri */
+function ana(){tara();const kal=Math.round((SON-bugun())/864e5),bit=B.gun[gunAd()]>0;
+  const bas=kal>=1&&kal<=8?8-kal:kal>8?0:7; /* bugünün taşı */
+  const tas=YER.map(([x,y],i)=>{const g=new Date(2026,11,27+i),ok=B.gun[gunAd(g)]>0;return `<circle cx="${x}" cy="${y+5}" r="27" fill="${K}" fill-opacity=".35"/><circle cx="${x}" cy="${y}" r="26" fill="${i==bas?'#ffc928':'#fff'}" stroke="${K}" stroke-width="4"/>`+(ok?yildiz(x,y,.62):`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="23" font-weight="800" fill="${i<bas?'#7f97a0':K}">${g.getDate()}</text>`)}).join('');
+  const [px,py]=YER[bas],[bx,by]=BALON[bas],soz=kal==0?['Başarılar!','Sen hazırsın.']:bit?['Aferin! Bir tur','daha ister misin?']:yan.length?[`${yan.length} balık seni`,'bekliyor!']:['Hadi, balık','kurtaralım!'];
+  goster(`<header class="ust en"><button class="yuv" id="geri" aria-label="Ana sayfa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#143642" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12L12 4l9 8M6 10v10h12V10"/></svg></button><h1>${kal>0?`Sınava ${kal} gün kaldı`:kal==0?'Bugün sınav günü!':'Balığı Kurtar'}</h1></header>
+  <div class="orta"><svg class="yol" viewBox="0 0 390 520" role="img" aria-label="Sınava giden yol. ${kal>0?kal+' gün kaldı.':''}"><path d="M82 466C120 496 150 490 196 484S290 488 308 448S350 372 322 352S270 310 222 306S140 312 112 284S40 232 64 196S110 132 150 126S230 112 280 82" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 19" stroke-opacity=".85"/>${tas}<g transform="translate(262 6) scale(.98)">${SANDIK}</g><g class="yuz"><g transform="translate(${bas<4?290:185} ${bas<4?128:362}) scale(.8)">${balik('#ff8fa3')}</g></g><g transform="translate(22 88) scale(.55)">${balik('#ffc928')}</g>
+  <image href="${kahraman(3)}" x="${px-54}" y="${py-124}" width="108" height="108"/><g transform="translate(${bx+8} ${by})"><rect x="-8" y="0" width="172" height="60" rx="20" fill="#fff" stroke="${K}" stroke-width="4"/><g font-size="19" font-weight="800" fill="${K}" text-anchor="middle"><text x="78" y="27">${soz[0]}</text><text x="78" y="48">${soz[1]}</text></g></g></svg></div>
+  <div class="kum">${DALGA}<div class="en"><button class="sari" id="bas" style="width:100%">Başla!</button><nav class="uc">
+  <button id="akv"><i><svg width="46" height="35" viewBox="0 0 80 60" aria-hidden="true">${balik('#ff9f5a')}</svg></i>Akvaryum</button>
+  <a href="bos.html"><i><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><g stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="5" width="40" height="54" rx="6" fill="#eef0ff"/><path d="M22 20h20M22 32h20M22 44h12" fill="none"/></g></svg></i>Sınavlar</a>
+  ${bit?`<a href="index.html#oyun"><i><img src="${kahraman(0)}" width="30" height="46" alt="" style="object-fit:contain"></i>Oyun</a>`:`<button id="oyun" class="kapali"><i><svg width="34" height="38" viewBox="0 0 44 48" aria-hidden="true"><g stroke="${K}" stroke-width="4" stroke-linejoin="round"><path d="M12 22v-8a10 10 0 0 1 20 0v8" fill="none"/><rect x="5" y="21" width="34" height="23" rx="7" fill="#ffc928"/></g><circle cx="22" cy="32" r="4" fill="${K}"/></svg></i>Oyun</button>`}
+  </nav></div></div>`);
+  $('geri').onclick=()=>{location.href='index.html'};$('bas').onclick=()=>{ses([440,560]);tur(sec5())};$('akv').onclick=()=>akvaryum();
+  if($('oyun'))$('oyun').onclick=()=>{ses([220]);const t=e.querySelectorAll('.yol text'),n=t.length;t[n-2].textContent='Önce balıkları';t[n-1].textContent='kurtaralım!'}}
+
+/* ---- akvaryum ---- */
+let ders='mat';
+function akvaryum(){tara();const L=KID.filter(i=>KONULAR[i].ders==ders),n=KID.filter(i=>durum(i)=='b').length,AD={b:'balık oldu',c:'yumurta çatlıyor',y:'yumurta'};
+  goster(`<header class="ust en">${geri}<h1>Akvaryumum</h1><span class="kalan" style="align-items:center;font-size:22px;font-weight:800" aria-label="${n} balık">${n}<svg viewBox="0 0 80 60" style="width:38px;height:29px" aria-hidden="true">${balik('#ffc928')}</svg></span></header>
+  <div class="ders en">${[['tr','Türkçe'],['mat','Matematik'],['hb','Hayat B.']].map(([i,a])=>`<button data-d="${i}" aria-pressed="${i==ders}">${a}</button>`).join('')}</div>
+  <div class="orta akv en">${L.map((i,j)=>`<button data-k="${i}" aria-label="${KONULAR[i].ad}, ${AD[durum(i)]}"><svg viewBox="-4 0 88 62" aria-hidden="true">${cizDurum(durum(i),RENK[j%6])}</svg>${KONULAR[i].ad}</button>`).join('')}</div>
+  <div class="kum">${DALGA}<div class="en konus"><img src="${kahraman(2)}" alt="Mürek"><p class="balon">Bir yumurtaya dokun, çatlatalım!</p></div></div>`);
+  $('geri').onclick=ana;for(const b of e.querySelectorAll('[data-d]'))b.onclick=()=>{ders=b.dataset.d;akvaryum()};
+  for(const b of e.querySelectorAll('[data-k]'))b.onclick=()=>{const i=b.dataset.k,y=yan.filter(x=>x.konu==i).slice(0,3);ses([440,560]);tur([0,1,2].map(j=>({konu:i,k:y[j]&&y[j].k})),true)}}
+
+/* ---- kurtarma turu ---- */
+function tur(L,tek=false){const T={L,i:0,don:tek?akvaryum:ana,tek};
+  /* deneme: aynı balık için kaçıncı soru. İlk basışta bilirse balık kurtulur, yanılırsa benzer bir soru daha gelir */
+  let deneme=0;
+  function soru(){const b=T.L[T.i],q=balikSoru(b.konu),r=RENK[KID.indexOf(b.konu)%6],kisa=q.sik.every(s=>typeof s=='object'||s.length<6);let hata=0;
+    goster(`<header class="ust en">${geri}<h1 class="dar">Balığı kurtar!</h1><span class="kalan" role="img" aria-label="${T.i} balık kurtuldu, ${T.L.length} balık var">${T.L.map((_,j)=>`<svg viewBox="0 0 80 60">${balik(j<T.i?'#ffc928':'#5f8f98',j<T.i)}</svg>`).join('')}</span></header>
+    <div class="orta sahne en"><svg class="kur" viewBox="0 0 210 196" role="img" aria-label="Baloncukta bekleyen balık"><g class="yuz"><circle cx="105" cy="98" r="90" fill="#bfeaf5" fill-opacity=".55" stroke="#fff" stroke-width="6"/><path d="M50 62q14 -28 42 -34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><g transform="translate(42 50) scale(1.6)">${balik(r,false)}</g></g></svg>
+    <section class="tahta">${q.g||''}<h2>${q.t}</h2></section>
+    <div class="sik ${kisa?'kisa':''} ${kisa&&q.sik.some(s=>/[a-zçğıöşü]/i.test(s))?'soz':''}">${q.sik.map((s,j)=>`<button data-s="${j}">${typeof s=='object'?s.c:s}</button>`).join('')}</div></div>
+    <div class="kum">${DALGA}<div class="en konus" aria-live="polite"><img src="${kahraman(4)}" alt="Kıskaç"><p class="balon">${deneme?'Bir soru daha, sonra balık senin!':'Soruyu çöz, balık kurtulsun!'}</p></div></div>`);
+    const kon=e.querySelector('.konus'),sik=e.querySelector('.sik'),B1=[...sik.children];$('geri').onclick=T.don;
+    for(const d of B1)d.onclick=()=>{const j=+d.dataset.s;
+      if(j!=q.a){hata++;ses([260,190],'triangle');d.classList.add('y','salla');d.disabled=true;kon.querySelector('.balon').textContent=q.ip;
+        /* hemen öbürüne basmasın diye kısa bekleme */
+        const kalan=B1.filter(x=>!x.disabled);sik.classList.add('bek');for(const x of kalan)x.disabled=true;setTimeout(()=>{sik.classList.remove('bek');for(const x of kalan)x.disabled=false},1600);return}
+      for(const x of B1)x.disabled=true;d.classList.add('d');
+      if(hata&&deneme<2){deneme++;ses([420,520]);kon.innerHTML=`<img src="${kahraman(4)}" alt="Kıskaç"><button class="sari" id="dev">Bir tane daha!</button>`;$('dev').onclick=soru;return}
+      ses([520,660,780,1040]);B.p[b.konu]=(B.p[b.konu]||0)+(hata?0:1);if(!hata&&b.k)B.kur[b.k]=Date.now();B.n++;kaydet();
+      const s=e.querySelector('.kur');s.setAttribute('aria-label','Balık kurtuldu');s.innerHTML=`<g class="zipla">${yildiz(34,44,.9)}${yildiz(180,36,.9)}${yildiz(188,158,.7)}<g transform="translate(24 38) scale(2)">${balik(r)}</g></g>`;e.querySelector('h1').textContent='Kurtuldu!';
+      e.querySelector('.kalan').children[T.i].innerHTML=balik('#ffc928');
+      kon.innerHTML=`<img src="${kahraman(4)}" alt="Kıskaç"><button class="sari" id="dev">Devam!</button>`;$('dev').onclick=()=>{deneme=0;T.i++;T.i<T.L.length?soru():odul(T)}}}
+  soru()}
+
+/* ---- ödül ---- */
+function odul(T){if(!T.tek){B.gun[gunAd()]=(B.gun[gunAd()]||0)+1}kaydet();tara();ses([520,660,780,1040,1320]);
+  const n=T.L.length,ad=KONULAR[T.L[0].konu].ad,d=durum(T.L[0].konu);
+  goster(`<div class="orta odul en"><h1>${T.tek?(d=='b'?`${ad} artık balık!`:`${ad} çatlıyor!`):`${n} balık kurtardın!`}</h1><svg viewBox="0 0 390 420" role="img" aria-label="Yıldızlar, mutlu balıklar ve açık hazine sandığı">${T.tek?`<g class="zipla"><g transform="translate(75 20) scale(3)">${cizDurum(d,RENK[KID.filter(i=>KONULAR[i].ders==KONULAR[T.L[0].konu].ders).indexOf(T.L[0].konu)%6])}</g></g>${yildiz(50,50)}${yildiz(340,60)}`:`${yildiz(110,40)}${yildiz(195,32,1.35)}${yildiz(280,40)}<g class="yuz">${['#ff8fa3','#ffc928','#86c8ff'].map((r,i)=>`<g transform="translate(${24+i*125} ${i==1?84:96}) scale(1.15)">${balik(r)}</g>`).join('')}</g><g transform="translate(103 172) scale(.92)">${ACIK}</g>`}
+  <image href="${kahraman(3)}" x="14" y="290" width="112" height="112"/><image href="${kahraman(1)}" x="140" y="310" width="106" height="106"/><image href="${kahraman(5)}" x="262" y="284" width="116" height="112"/></svg></div>
+  <div class="kum">${DALGA}<div class="en iki">${T.tek?'<button class="sari" id="d1">Akvaryuma bak</button><button class="beyaz" id="d2">Yola dön</button>':'<a class="sari" href="index.html#oyun">Şimdi oyna!</a><button class="beyaz" id="d1">Akvaryuma bak</button><button class="beyaz" id="d2">Yola dön</button>'}</div></div>`);
+  if(T.tek)ders=KONULAR[T.L[0].konu].ders;$('d1').onclick=akvaryum;$('d2').onclick=ana}
+ana();
+</script></body></html>
