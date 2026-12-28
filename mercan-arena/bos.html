@@ -53,7 +53,7 @@ svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
 .cerceve{font-size:20px;font-weight:650;color:var(--bas);text-align:center}
 .cerceve s{display:inline-block;width:28px;height:28px;border:2.5px solid var(--bas);border-radius:6px;vertical-align:-6px;margin:0 2px}
 .satir{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center}.satir span{display:grid;justify-items:center;font-size:16px;color:var(--bas)}.satir i{font-style:normal;font-size:40px;line-height:1.25}
-.liste{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:18px;color:var(--bas);justify-self:start}.liste b{display:inline-block;min-width:38px}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:18px;color:var(--bas);justify-self:start}.liste li{display:flex}.liste b{flex:none;min-width:38px}
 table{border-collapse:collapse;font-size:18px;color:var(--bas)}th,td{border:1.5px solid #9fb0d8;padding:6px 18px;text-align:left}th{background:var(--acik)}
 .sk{display:grid;gap:8px}.sk.yan{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sk button,.sk .sec{width:100%;justify-content:flex-start;text-align:left;gap:12px;font-size:18px;font-weight:600;min-height:58px;border:2px solid #9ac9b9;border-radius:14px;background:#fff;padding:8px 14px;display:flex;align-items:center;color:var(--bas);line-height:1.35}
@@ -96,11 +96,15 @@ dialog>div{display:grid;gap:14px}
 .cozum{background:var(--acik);border-radius:12px;padding:10px 14px}
 .secili{background:var(--acik);border-color:var(--ana)}
 @media(max-width:620px){.sk.resim button,.sk.resim .sec{font-size:14px}.kart{padding:16px}th,td{padding:6px 12px}.sk.yan:not(.resim) button,.sk.yan:not(.resim) .sec{padding:8px;gap:8px}}
+.denemeler{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dn{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:10px;text-align:left;padding:14px;justify-items:start;align-content:start}.dn b{font-size:20px}
+.dn.bitti{border-color:var(--iyi);background:#eefaf4}.dn.yarim{border-color:var(--ana);background:var(--acik)}
+.zor{display:block;width:100%;height:8px;border-radius:4px;background:#e3e8f1;overflow:hidden}.zor i{display:block;height:100%;background:#f0a93a;border-radius:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <main id="ana"></main>
 <dialog id="pen"><div id="penic"></div></dialog>
-<script src="bos-sorular.js?v=4"></script>
+<script src="bos-sorular.js?v=5"></script>
 <script>
 const $=i=>document.getElementById(i),ana=$('ana'),pen=$('pen');
 /* kayıt: aktif = yarım kalan sınav, sonuc = son sonuçlar */
@@ -109,6 +113,7 @@ let K={aktif:null,sonuc:{}};
 try{const y=localStorage.getItem('bos3'),e=JSON.parse(localStorage.getItem('bos2')||'{}');K=Object.assign(K,y?JSON.parse(y):{sonuc:e.sonuc||{}})}catch(e){}
 const yaz=()=>{try{localStorage.setItem('bos3',JSON.stringify(K))}catch(e){}};
 const deneme=id=>DENEMELER.find(d=>d.id==id);
+if(K.aktif&&!deneme(K.aktif.id))K.aktif=null;
 /* seçilen bölümün sorularını sıraya dizer, her soru kalıcı bir ad taşır: tr1, mat7 */
 const sorular=(d,b)=>d.bolumler.filter(x=>b=='tum'||x.id==b).flatMap(x=>x.sorular.map((s,i)=>({...s,ad:x.id+(i+1),ders:x.ad})));
 const sure=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
@@ -122,8 +127,9 @@ const kapat=()=>{if(pen.open)pen.close()};
 function liste(){
   goster(`<a class="dugme" href="index.html" style="justify-self:start">← Ana sayfa</a><h1>BÖS Hazırlık</h1>
   <a class="sinav dugme balikli" href="balik.html"><span><b>Balığı Kurtar</b><span>Yanlış yaptığın konuları balıkla çalış</span></span><img src="kahraman/k3.png" width="64" height="64" alt=""></a>
-  ${DENEMELER.map(d=>{const n=sorular(d,'tum').length,s=K.sonuc[d.id+'-tum'],y=K.aktif&&K.aktif.id==d.id;
-    return `<button class="sinav" data-id="${d.id}"><span><b>${d.ad}</b><span class="soluk">${n} soru · ${d.bolumler.map(x=>x.ad).join(', ')}</span></span><span class="soluk">${y?'Yarım kaldı':s?`Son: ${s.d}/${s.n}`:''} →</span></button>`}).join('')}
+  <p class="soluk">1 en kolay, 10 en zor. Her deneme 60 soru: Türkçe, Matematik, Hayat Bilgisi.</p>
+  <div class="denemeler">${DENEMELER.map((d,i)=>{const s=K.sonuc[d.id+'-tum'],y=K.aktif&&K.aktif.id==d.id,ds=d.bolumler.filter(x=>K.sonuc[d.id+'-'+x.id]).length;
+    return `<button class="dn ${y?'yarim':s?'bitti':''}" data-id="${d.id}"><b>${d.ad}</b><span class="zor" aria-hidden="true"><i style="width:${(i+1)*10}%"></i></span><span class="soluk">${y?'Yarım kaldı':s?`${s.d}/${s.n} doğru`:ds?`${ds} ders çözüldü`:'Başla →'}</span></button>`}).join('')}</div>
   <p class="soluk">Sorular bu site için yazılmıştır, okulun sınavı değildir.</p>`);
   for(const b of ana.querySelectorAll('[data-id]'))b.onclick=()=>detay(b.dataset.id)}
 
@@ -134,7 +140,7 @@ function detay(id){const d=deneme(id),a=K.aktif&&K.aktif.id==id?K.aktif:null,ad=
   <section class="kart"><h2>${a?'Yeniden başla':'Sınava başla'}</h2>
   <ul class="konular"><li>Her sorunun tek doğru cevabı var.</li><li>Cevabını istediğin zaman değiştirebilirsin.</li><li>Doğrular sınav bitince görünür.</li></ul>
   <button class="asil" data-b="tum">Tüm deneme · ${sorular(d,'tum').length} soru, ${sorular(d,'tum').length} dakika</button>
-  <div class="dizi">${d.bolumler.map(x=>`<button data-b="${x.id}">${x.ad}<br>${x.sorular.length} soru</button>`).join('')}</div></section>`);
+  ${d.bolumler.length>1?`<div class="dizi">${d.bolumler.map(x=>`<button data-b="${x.id}">${x.ad}<br>${x.sorular.length} soru</button>`).join('')}</div>`:''}</section>`);
   $('geri').onclick=liste;if(a)$('devam').onclick=sinav;
   for(const b of ana.querySelectorAll('[data-b]'))b.onclick=()=>{const bas=()=>{K.aktif={id,b:b.dataset.b,i:0,cev:{},kalan:sorular(d,b.dataset.b).length*60};yaz();kapat();sinav()};
     if(!K.aktif)return bas();

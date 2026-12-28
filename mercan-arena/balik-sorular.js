@@ -2,7 +2,7 @@
    Konu: ad, ders, k (deneme sınavındaki konu adları), ip (yanlışta söylenen ipucu), s (sorular) ya da uret (soruyu her seferinde yeni kurar)
    Soru: [soru, doğru, yanlış, yanlış, görsel]. Şıklar karıştırılır. */
 {
-const C=window.CIZ,{svg,yaz,kutu,poli,daire,cizgi,prizma,ucgenP,silindir,kure,kutular,tablo,cerceve,bardak,surahi,sise,yaya,bisYol,bisYasak,dur,blok,dogru,MAVI,YESIL,PEMBE,SARI,MOR}=C;
+const C=window.CIZ,{kareP,dikP,abakus,cetvel,dizi,mbalik,elma,salyangoz,kova,tencere,fincan,kepce,kasik,catal,matara,svg,yaz,kutu,poli,daire,cizgi,prizma,ucgenP,silindir,kure,kutular,tablo,cerceve,bardak,surahi,sise,yaya,bisYol,bisYasak,dur,blok,dogru,MAVI,YESIL,PEMBE,SARI,MOR}=C;
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sec=L=>L[R(0,L.length-1)],karis=L=>L.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 /* doğrudan farklı iki yanlış sayı seçer */
 const yanlis=(d,L)=>[...new Set(L)].filter(x=>x!==d&&x>=0).slice(0,2);
@@ -10,7 +10,9 @@ const kutucuk=t=>cerceve(t.replace(/_/g,'<s></s>'));
 const BIR=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],ON=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'];
 const oku=n=>{const x=(ON[Math.floor(n/10)]+' '+BIR[n%10]).trim();return x[0].toLocaleUpperCase('tr')+x.slice(1)};
 /* cisim ve şekil resimleri */
-const CISIM={'küp':()=>svg(90,90,prizma(14,34,46,46,20,sec([MAVI,PEMBE,MOR])),'Küp'),'küre':()=>svg(90,90,kure(45,46,30,sec([PEMBE,SARI,YESIL])),'Küre'),'silindir':()=>svg(90,90,silindir(20,22,50,50,sec([MOR,YESIL,MAVI])),'Silindir'),'üçgen prizma':()=>svg(90,90,ucgenP(10,26,50,50,20,sec([SARI,YESIL,PEMBE])),'Üçgen prizma')};
+const CISIM={'küp':()=>svg(90,90,prizma(14,34,46,46,20,sec([MAVI,PEMBE,MOR])),'Küp'),'küre':()=>svg(90,90,kure(45,46,30,sec([PEMBE,SARI,YESIL])),'Küre'),'silindir':()=>svg(90,90,silindir(20,22,50,50,sec([MOR,YESIL,MAVI])),'Silindir'),'üçgen prizma':()=>svg(90,90,ucgenP(10,26,50,50,20,sec([SARI,YESIL,PEMBE])),'Üçgen prizma'),'kare prizma':()=>svg(90,100,kareP(18,18,sec([MAVI,YESIL,SARI])),'Kare prizma'),'dikdörtgen prizma':()=>svg(110,90,dikP(4,36,sec([PEMBE,MOR,YESIL]),.92),'Dikdörtgen prizma')};
+/* birbirine karışan kutu biçimleri aynı soruda şık olmaz */
+const KUTU=['küp','kare prizma','dikdörtgen prizma'];
 const res=c=>({c:CISIM[c](),y:''});
 const SEKIL={'üçgen':(x,r)=>poli(`${x},10 ${x+18},46 ${x-18},46`,r),'daire':(x,r)=>daire(x,29,17,r),'kare':(x,r)=>kutu(x-16,13,32,32,r)};
 const RENK=[PEMBE[1],MAVI[1],SARI[1]];
@@ -58,27 +60,34 @@ ger:{ad:'Gerçek anlam',ders:'tr',k:['Sözcüğün gerçek anlamı'],ip:'Sözcü
 ned:{ad:'Neden, sonuç',ders:'tr',k:['Neden-sonuç'],ip:'“Neden oldu?” diye sor.',s:[['Neden ıslandık?','Yağmur yağdığı için','Yüzdüğümüz için','Su içtiğimiz için',cerceve('Yağmur yağdığı için ıslandık.')],['Çok koşunca ne oldu?','Yoruldum','Uyudum','Güldüm',cerceve('Çok koştuğum için yoruldum.')],['Süt neden döküldü?','Bardak devrildi','Süt soğuktu','Şişe boştu',cerceve('Bardak devrildiği için süt döküldü.')],
  ['Hangisinde neden-sonuç var?','Üşüdüğü için mont giydi.','Montu kırmızı.','Mont dolapta duruyor.'],['Hangisinde neden-sonuç var?','Bebek acıktığı için ağladı.','Bebek uyuyor.','Bebeğin adı Ada.'],['Hangisinde neden-sonuç var?','Hasta olduğu için okula gelmedi.','Okulumuz çok büyük.','Dün okula yürüdük.']]},
 /* ---------------- Matematik: soruları her seferinde yeniden kurar ---------------- */
-cis:{ad:'Cisimler',ders:'mat',k:['Geometrik cisimler','Cisimlerin biçimsel özellikleri'],ip:'Küre top gibidir. Silindir konserve gibidir. Küp zar gibidir.',uret(){const t=R(0,3),A=Object.keys(CISIM);
- if(t==0)return ['Hangisi yuvarlanmaz?',res(sec(['küp','üçgen prizma'])),res('küre'),res('silindir')];
- if(t==1)return ['Hangisinin hiç düz yüzü yok?',res('küre'),...karis(['küp','silindir','üçgen prizma']).slice(0,2).map(res)];
- const d=sec(A);return [`Hangisi ${d}?`,res(d),...karis(A.filter(x=>x!=d)).slice(0,2).map(res)]}},
-mod:{ad:'Eşyalar',ders:'mat',k:['Geometrik cisim modelleri'],ip:'Eşyayı gözünde canlandır. Yuvarlak mı, köşeli mi?',uret(){const L={'küreye':['Portakal','Futbol topu','Misket'],'silindire':['Kalem pil','Konserve kutusu','Kâğıt havlu rulosu'],'küpe':['Oyun zarı','Küp şeker','Zekâ küpü']},A=karis(Object.keys(L));return [`Hangisi ${A[0]} benzer?`,sec(L[A[0]]),sec(L[A[1]]),sec(L[A[2]])]}},
+cis:{ad:'Cisimler',ders:'mat',k:['Geometrik cisimler','Cisimlerin biçimsel özellikleri'],ip:'Küre top, silindir konserve, küp zar gibidir. Dikdörtgen prizma ayakkabı kutusu gibidir.',uret(){const t=R(0,5),A=Object.keys(CISIM);
+ if(t==0)return ['Hangisi yuvarlanmaz?',res(sec(['küp','üçgen prizma','kare prizma','dikdörtgen prizma'])),res('küre'),res('silindir')];
+ if(t==1)return ['Hangisinin hiç düz yüzü yok?',res('küre'),...karis([sec(KUTU),'silindir','üçgen prizma']).slice(0,2).map(res)];
+ if(t==2){const r=sec([MAVI,YESIL,SARI]);return R(0,1)?['Bu iki kutunun neyi farklı?','Yönü','Boyutu','Biçimi',svg(300,110,kareP(20,22,r)+prizma(136,56,78,34,20,r),'Biri dik, biri yatan aynı iki kutu'),'Biri ayakta, biri yatıyor. Büyüklükleri aynı.']:['Bu iki kutunun neyi farklı?','Boyutu','Biçimi','Yönü',svg(210,110,kareP(20,22,r)+prizma(130,61,17,39,10,r),'Biri büyük, biri küçük iki kutu'),'Biri büyük, biri küçük.']}
+ const d=sec(A);return [`Hangisi ${d}?`,res(d),...karis([...A.filter(x=>x!=d&&!KUTU.includes(x)),...(KUTU.includes(d)?[]:[sec(KUTU)])]).slice(0,2).map(res),,d=='kare prizma'?'Altı ve üstü kare, boyu uzun bir kutu ara.':d=='üçgen prizma'?'Çadıra benzeyeni ara.':'']}},
+mod:{ad:'Eşyalar',ders:'mat',k:['Geometrik cisim modelleri'],ip:'Eşyayı gözünde canlandır. Yuvarlak mı, köşeli mi?',uret(){const L={'küreye':['Portakal','Futbol topu','Misket'],'silindire':['Kalem pil','Konserve kutusu','Kâğıt havlu rulosu'],'küpe':['Oyun zarı','Küp şeker','Zekâ küpü'],'dikdörtgen prizmaya':['Ayakkabı kutusu','Diş macunu kutusu','Kibrit kutusu']},at=sec(['küpe','dikdörtgen prizmaya']),A=karis(Object.keys(L).filter(x=>x!=at));return [`Hangisi ${A[0]} benzer?`,sec(L[A[0]]),sec(L[A[1]]),sec(L[A[2]])]}},
 sek:{ad:'Şekiller',ders:'mat',k:['Geometrik şekil modelleri'],ip:'Parmağınla göstererek tek tek say.',uret(){const A=karis(Object.keys(SEKIL)),n=R(2,4),L=karis([...Array(n).fill(A[0]),...Array(R(1,3)).fill(A[1]),...Array(R(1,2)).fill(A[2])]);
  return [`Kaç tane <u>${A[0]}</u> var?`,n,...yanlis(n,[n+1,n-1]),svg(L.length*44+4,58,L.map((s,i)=>SEKIL[s](24+i*44,sec(RENK))).join(''),'Karışık geometrik şekiller')]}},
-ken:{ad:'Kenar, köşe',ders:'mat',k:['Şekillerin biçimsel özellikleri'],ip:'Şekli havada parmağınla çiz, kenarlarını say.',s:[['Karenin kaç kenarı var?',4,3,5],['Üçgenin kaç köşesi var?',3,4,2],['Dairenin kaç köşesi var?',0,1,4],['Dikdörtgenin kaç kenarı var?',4,3,2],['Hangisinin bütün kenarları eşittir?','Kare','Dikdörtgen','Daire'],['Hangi şeklin köşesi yoktur?','Daire','Üçgen','Kare'],['Hangi şeklin 3 kenarı vardır?','Üçgen','Kare','Dikdörtgen']]},
-siv:{ad:'Sıvı ölçme',ders:'mat',k:['Sıvı ölçme'],uret(){const n=R(2,5),k=R(2,3),d=n*k;return [`${k} sürahi su kaç bardak doldurur?`,d,...yanlis(d,karis([d+1,d-1,d+n,n+k])),svg(120+n*38,110,surahi(12,10,1)+yaz(108,66,'=',30)+Array.from({length:n},(_,i)=>bardak(134+i*38,42)).join(''),`1 sürahi ${n} bardak doldurur`),`Bir sürahi ${n} bardak. ${Array(k).fill(n).join(' + ')} kaç eder?`]}},
+ken:{ad:'Kenar, köşe',ders:'mat',k:['Şekillerin biçimsel özellikleri'],ip:'Şekli havada parmağınla çiz, kenarlarını say.',s:[['Karenin kaç kenarı var?',4,3,5],['Üçgenin kaç köşesi var?',3,4,2],['Dairenin kaç köşesi var?',0,1,4],['Dikdörtgenin kaç kenarı var?',4,3,2],['Hangisinin bütün kenarları eşittir?','Kare','Dikdörtgen','Daire'],['Hangi şeklin köşesi yoktur?','Daire','Üçgen','Kare'],['Hangi şeklin 3 kenarı vardır?','Üçgen','Kare','Dikdörtgen'],['İki üçgenin neyi farklı?','Boyutu','Köşe sayısı','Kenar sayısı',svg(230,110,poli('14,98 134,98 74,12',MOR[1])+poli('168,98 220,98 194,60',MOR[1]),'Biri büyük, biri küçük iki üçgen'),'Biri büyük, biri küçük.'],['İki üçgenin neyi farklı?','Yönü','Boyutu','Kenar sayısı',svg(220,90,poli('24,10 24,80 74,80',MAVI[1])+`<g transform="rotate(90 160 46)">${poli('134,10 134,80 184,80',MAVI[1])}</g>`,'Biri dönmüş iki aynı üçgen'),'Biri dönmüş. Büyüklükleri aynı.']]},
+siv:{ad:'Sıvı ölçme',ders:'mat',k:['Sıvı ölçme'],uret(){if(R(0,1)){const K={'Yemek kaşığı':svg(110,100,kasik(55,12),'Yemek kaşığı'),'Fincan':svg(110,100,fincan(36,56),'Fincan'),'Sürahi':svg(110,100,surahi(20,6,.96),'Sürahi'),'Kova':svg(110,100,kova(17,20),'Kova')},r=x=>({c:K[x],y:x}),q=sec([
+  ['Bir küveti hangisi <u>daha çabuk</u> doldurur?','Kova','Fincan','Yemek kaşığı','En büyük kabı ara.'],['Bir sürahi su hangisine dökülürse <u>taşar</u>?','Fincan','Kova',,'En küçük kabı ara.'],['Bir kovayı hangisiyle <u>en çok kez</u> doldurup boşaltırız?','Yemek kaşığı','Fincan','Sürahi','Küçük kapla daha çok iş yaparız.']]);
+  return [q[0],r(q[1]),r(q[2]),q[3]?r(q[3]):{c:svg(110,100,tencere(14,34,.96),'Tencere'),y:'Tencere'},,q[4]]}
+ const n=R(2,5),k=R(2,3),d=n*k;return [`${k} sürahi su kaç bardak doldurur?`,d,...yanlis(d,karis([d+1,d-1,d+n,n+k])),svg(120+n*38,110,surahi(12,10,1)+yaz(108,66,'=',30)+Array.from({length:n},(_,i)=>bardak(134+i*38,42)).join(''),`1 sürahi ${n} bardak doldurur`),`Bir sürahi ${n} bardak. ${Array(k).fill(n).join(' + ')} kaç eder?`]}},
 sta:{ad:'Sıvı tahmini',ders:'mat',k:['Sıvı miktarını tahmin etme'],ip:'Suyun bittiği çizgiye bak.',uret(){const L=karis([R(18,30),R(50,66),R(88,104)]),cok=R(0,1),d=L.indexOf(cok?Math.max(...L):Math.min(...L))+1;
  return {t:`Hangi şişede su <u>${cok?'en çok':'en az'}</u>?`,sik:['1','2','3'],a:d-1,g:svg(300,180,L.map((x,i)=>sise(20+i*102,x)+yaz(48+i*102,174,i+1)).join(''),'Üç şişe: '+L.map((x,i)=>`${i+1}. şişede ${x>80?'çok':x>40?'yarım':'az'} su`).join(', '))}}},
-say:{ad:'Sayılar',ders:'mat',k:['Sayılar'],uret(){const t=R(0,3),a=R(2,9),b=R(1,9),n=a*10+b;
+say:{ad:'Sayılar',ders:'mat',k:['Sayılar'],uret(){const t=R(0,4),a=R(2,9),b=R(1,9),n=a*10+b;
+ if(t==4){const o=R(1,2),i=sec([1,2,3,4,5,6,7].filter(x=>x!=o)),m=o*10+i;return ['Kaç tane var?',oku(m),oku(i*10+o),oku(m+10),dizi(m,sec([mbalik,elma]),'Onarlı sıralar hâlinde resimler'),'Her tam sırada 10 tane var.']}
  if(t==0&&a!=b)return [`“${oku(n)}” hangi sayı?`,n,b*10+a,n<90?n+10:n-10,,`${ON[a][0].toLocaleUpperCase('tr')+ON[a].slice(1)} kaç onluk eder?`];
  if(t==1){const m=R(2,9)*10+sec([0,9,R(1,8)]);return [`${m} sayısından <u>bir sonraki</u> sayı?`,m+1,m-1,m+2,,'Bir ileri say.']}
  if(t==2){const m=R(3,9)*10+sec([0,0,R(1,9)]);return [`${m} sayısından <u>bir önceki</u> sayı?`,m-1,m+1,m-2,,'Bir geri say.']}
  const x=R(2,8),y=R(x+1,9);return ['Hangi sayı <u>en büyük</u>?',y*10+x,x*10+y,x*10+x,,'Önce onluklara bak.']}},
 coz:{ad:'Onluk, birlik',ders:'mat',k:['Sayıları çözümleme'],uret(){const a=R(2,6);let b=R(1,8);if(a==b)b=a==8?1:b+1;const n=a*10+b;
+ if(!R(0,2))return ['Abaküs hangi sayıyı gösteriyor?',n,b*10+a,a+b,abakus(a,b),'Önce onlar çubuğundaki boncukları say.'];
  if(R(0,1))return ['Bu sayı kaç?',n,b*10+a,a+b,blok(a,b),'Uzun çubuk 10, küçük küp 1 eder.'];
  return [`${b} birlik ve ${a} onluk kaç eder?`,n,b*10+a,a+b,,'Onluk her zaman öne yazılır.']}},
 bas:{ad:'Basamak',ders:'mat',k:['Basamak değeri'],uret(){const a=R(2,9);let b=R(1,9);if(a==b)b=a==9?1:b+1;return R(0,2)?[`${a}${b} sayısında ${a} rakamının basamak değeri kaç?`,a*10,a,b,,`${a} tane onluk kaç eder?`]:[`${a}${b} sayısında ${b} rakamının basamak değeri kaç?`,b,b*10,a,,'Bu rakam birler basamağında.']}},
 dog:{ad:'Sayı doğrusu',ders:'mat',k:['Sayı doğrusu'],uret(){const T=R(2,8)*10,k=sec([1,2,3,4,6,7,8,9]),x=T+k;
+ if(!R(0,2)){const n=R(1,3),y=T+R(1,6);return [`Salyangoz <u>${n} sayı ileri</u> giderse nereye gelir?`,y+n,y+n-1,y+n+1,cetvel(T,T+10,[[y,salyangoz]],`Cetvelde ${y} sayısının üstünde salyangoz`),`Salyangoz şimdi ${y} sayısının üstünde.`]}
  if(R(0,1))return ['Ok hangi sayıyı gösteriyor?',x,x+1,x-1,dogru(T,T+10,x),`${T}’dan başla, çizgileri birer birer say.`.replace(/(\d+)’dan/,'$1 sayısından')];
  return [`${x} hangi onluğa daha yakın?`,k<5?T:T+10,k<5?T+10:T,T+5,dogru(T,T+10,x),`Sola ${k} adım var. Sağa kaç adım var?`]}},
 tah:{ad:'Tahmin',ders:'mat',k:['Tahmin etme'],uret(){const T=R(3,8)*10;if(R(0,1)){const x=T+sec([-4,-3,-2,2,3,4]);return [`${x} en çok hangi onluğa yakın?`,T,T+10,T-10,,'Hangi onluğa daha az adımla gidersin?']}
