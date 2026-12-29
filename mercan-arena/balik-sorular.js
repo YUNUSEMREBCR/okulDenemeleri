@@ -28,7 +28,7 @@ const buyuk=(d,a,b)=>['Hangisi doğru yazılmış?',d,a,b];
 
 window.KONULAR={
 /* ---------------- Türkçe ---------------- */
-oku:{ad:'Okuma',ders:'tr',k:['Okuduğunu anlama'],ip:'Yazıyı bir daha oku. Cevap içinde!',s:[
+oku:{ad:'Okuma',ders:'tr',k:['Okuduğunu anlama','Hikâye unsurları','Konu ve ana duygu'],ip:'Yazıyı bir daha oku. Cevap içinde!',s:[
  ['Ali ne ekti?','Fasulye','Domates','Çiçek',metin.fasulye],['Yaprak ne zaman çıktı?','Bir hafta sonra','Ertesi gün','Bir ay sonra',metin.fasulye],
  ['Eve dönünce ne yaptılar?','Süt içtiler','Uyudular','Kitap okudular',metin.kar],['Okul neden tatil oldu?','Kar yağdığı için','Bayram olduğu için','Duru hasta olduğu için',metin.kar],
  ['Merdiveni kim getirdi?','Babası','Mina','Komşusu',metin.kedi],['Kedinin sorunu neydi?','Ağaçtan inemedi','Karnı acıktı','Yolunu kaybetti',metin.kedi],
@@ -46,6 +46,14 @@ tur:{ad:'Metinler',ders:'tr',k:['Metin türleri','Haber metni','Şiir bilgisi'],
 anl:{ad:'Sözcükler',ders:'tr',k:['Sözcüğün anlamı','Çağrışım'],ip:'Sözcüğü duyunca aklına ne geliyor?',s:[
  ['Çoban ne yapar?','Koyun otlatır','Ekmek pişirir','Saç keser'],['Kumbara ne işe yarar?','Para biriktirmeye','Su taşımaya','Yazı yazmaya'],['“Kış” sana hangisini hatırlatır?','Kardan adam','Karpuz','Deniz yatağı'],
  ['Hangisi “orman” sözcüğüyle <u>ilgili değildir</u>?','Gemi','Ağaç','Sincap'],['“Cömert” kişi nasıldır?','Paylaşmayı sever','Çok uyur','Hızlı koşar'],['Hangisi “hastane” sözcüğüyle <u>ilgili değildir</u>?','Traktör','Doktor','Hemşire'],['“Yaşlı” ne demektir?','Yaşı büyük olan','Boyu uzun olan','Sesi güzel olan']]},
+dey:{ad:'Deyimler',ders:'tr',k:['Söz gruplarının anlamı'],ip:'Sözcüklerin hepsini birlikte düşün. Ne anlatmak istiyor?',s:[
+ ['“Yüzü asıldı” ne demek?','Üzüldü','Güldü','Uyudu'],['“Kulak verdi” ne demek?','Dikkatle dinledi','Fısıldadı','Kulağını kapattı'],['“Pes etmedi” ne demek?','Vazgeçmedi','Yarıda bıraktı','Acele etti'],
+ ['“Kalbini kırdı” ne demek?','Onu üzdü','Onu düşürdü','Ona güldü'],['“Göz kulak ol” ne demek?','Ona iyi bak','Onu dinle','Ona seslen'],['“Etekleri zil çalıyor” ne demek?','Çok seviniyor','Çok üşüyor','Çok acıkmış'],
+ ['“Göğsü kabardı” ne demek?','Gururlandı','Hastalandı','Korktu'],['“Eli açık” kişi nasıldır?','Cömert','Üzgün','Uykucu']]},
+naz:{ad:'Nazik sözler',ders:'tr',k:['Nezaket ifadeleri','Konuşma ve dinleme kuralları'],ip:'Karşındaki bunu duyunca mutlu olur mu?',s:[
+ ['Hasta olan birine ne deriz?','Geçmiş olsun.','Afiyet olsun.','İyi yolculuklar.'],['Yemek yiyen birine ne deriz?','Afiyet olsun.','Geçmiş olsun.','Kolay gelsin.'],['Çalışan birine ne deriz?','Kolay gelsin.','Hoş geldin.','Afiyet olsun.'],
+ ['Birini üzünce ne deriz?','Özür dilerim.','Rica ederim.','İyi geceler.'],['Bize yardım edene ne deriz?','Teşekkür ederim.','Özür dilerim.','Geçmiş olsun.'],['Yemeği yapana ne deriz?','Ellerine sağlık.','Geçmiş olsun.','Kolay gelsin.'],
+ ['Söz almak için ne yaparız?','Parmak kaldırırız.','Bağırırız.','Araya gireriz.'],['Arkadaşın konuşurken ne yaparsın?','Onu dinlerim.','Sözünü keserim.','Oyun oynarım.']]},
 ben:{ad:'Benzetme',ders:'tr',k:['Benzetme'],ip:'“Gibi” sözcüğünden önce ne yazıyor?',s:[
  ['Elbise neye benzetilmiş?','Kara','Buluta','Süte',cerceve('Kar gibi beyaz bir elbise giydi.')],['Ali neye benzetilmiş?','Tilkiye','Aslana','Kurda',cerceve('Ali tilki gibi kurnazdır.')],['Yanakları neye benzetilmiş?','Elmaya','Güle','Domatese',cerceve('Yanakları elma gibi kızardı.')],
  ['Kız neye benzetilmiş?','Arıya','Karıncaya','Kuşa',cerceve('Arı gibi çalışkan bir kız.')],['Hangisinde benzetme var?','Kardeşim kuş gibi hafif.','Kardeşim bir kuş gördü.','Kardeşim kuşa yem verdi.'],['Hangisinde benzetme var?','Buz gibi su içtim.','Suya buz koydum.','Buzlar eridi.']]},

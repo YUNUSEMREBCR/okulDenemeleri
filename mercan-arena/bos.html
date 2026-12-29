@@ -55,6 +55,13 @@ svg{display:block;width:100%;height:auto}svg text{font-family:inherit}
 .satir{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center}.satir span{display:grid;justify-items:center;font-size:16px;color:var(--bas)}.satir i{font-style:normal;font-size:40px;line-height:1.25}
 .liste{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:18px;color:var(--bas);justify-self:start}.liste li{display:flex}.liste b{flex:none;min-width:38px}
 table{border-collapse:collapse;font-size:18px;color:var(--bas)}th,td{border:1.5px solid #9fb0d8;padding:6px 18px;text-align:left}th{background:var(--acik)}
+.kartlar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}.kartlar>div{flex:0 1 auto;min-width:78px;max-width:168px;border:2px solid #19243c22;border-radius:12px;padding:9px 11px;text-align:center;font-size:16.5px;font-weight:650;line-height:1.3;color:var(--bas)}.kartlar>div>b:first-child{display:block;margin-bottom:3px}.kartlar svg{width:56px;margin:0 auto 4px}.kartlar strong{font-size:21px}
+.soz{width:100%;max-width:520px;color:var(--bas)}.soz p{background:#eef6ff;border:2px solid #9fb0d8;border-radius:16px 16px 16px 3px;padding:10px 14px;font-size:18px;margin-top:4px}
+.konus{display:grid;gap:8px;justify-self:start;font-size:18px;color:var(--bas)}
+.akis{width:100%;max-width:440px;display:grid;gap:8px;color:var(--bas);font-size:17px}.akis>div{border:2px solid #19243c33;border-radius:16px;padding:10px 14px;text-align:center;font-weight:650;line-height:1.35}.akis>p{display:flex;justify-content:space-around;gap:10px}
+tr>:nth-last-child(n+4),tr>:nth-last-child(n+4)~*{padding-inline:9px}
+@media(max-width:620px){tr>:nth-last-child(n+3),tr>:nth-last-child(n+3)~*{padding-inline:7px}}
+.bosluk{display:inline-block;width:3.6em;border-bottom:2.5px solid var(--bas);height:1em;vertical-align:-2px}
 .sk{display:grid;gap:8px}.sk.yan{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sk button,.sk .sec{width:100%;justify-content:flex-start;text-align:left;gap:12px;font-size:18px;font-weight:600;min-height:58px;border:2px solid #9ac9b9;border-radius:14px;background:#fff;padding:8px 14px;display:flex;align-items:center;color:var(--bas);line-height:1.35}
 .sk .h{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #165f4a;display:grid;place-items:center;font-weight:800;font-size:16px}
@@ -99,12 +106,13 @@ dialog>div{display:grid;gap:14px}
 .denemeler{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .dn{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:10px;text-align:left;padding:14px;justify-items:start;align-content:start}.dn b{font-size:20px}
 .dn.bitti{border-color:var(--iyi);background:#eefaf4}.dn.yarim{border-color:var(--ana);background:var(--acik)}
+.dn.cnv{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 116px;column-gap:14px;align-items:center;background:#3b2a63;border-color:#241742;color:#fff;padding:16px}.cnv b,.cnv .soluk{color:#fff}.cnv b{font-size:23px;line-height:1.2}.cnv>span:first-child{display:grid;gap:8px;justify-items:start}.cnv .etk{background:#ffd45c;color:#3b2a63;font-weight:800;font-size:14px;border-radius:99px;padding:3px 12px}.cnv.bitti,.cnv.yarim{background:#3b2a63;border-color:#ffd45c}
 .zor{display:block;width:100%;height:8px;border-radius:4px;background:#e3e8f1;overflow:hidden}.zor i{display:block;height:100%;background:#f0a93a;border-radius:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <main id="ana"></main>
 <dialog id="pen"><div id="penic"></div></dialog>
-<script src="bos-sorular.js?v=5"></script>
+<script src="bos-sorular.js?v=6"></script>
 <script>
 const $=i=>document.getElementById(i),ana=$('ana'),pen=$('pen');
 /* kayıt: aktif = yarım kalan sınav, sonuc = son sonuçlar */
@@ -123,12 +131,15 @@ function goster(html,sinavda=false){clearInterval(saat);document.documentElement
 function pencere(html){$('penic').innerHTML=html;if(!pen.open)pen.showModal()}
 const kapat=()=>{if(pen.open)pen.close()};
 
+/* bölüm sonu canavarı: sevimli, bize özgü bir çizim */
+const CNV=`<svg viewBox="0 0 120 116" aria-hidden="true"><g stroke="#19243c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M34 30q-18 -4 -18 -24q14 2 26 16zM86 30q18 -4 18 -24q-14 2 -26 16z" fill="#ffd45c"/><path d="M14 104q-6 -84 46 -86q52 2 46 86q-8 9 -15 0q-8 9 -16 0q-8 9 -15 0q-8 9 -16 0q-8 9 -15 0q-8 9 -15 0z" fill="#3fc3a4"/><circle cx="43" cy="48" r="13" fill="#fff"/><circle cx="77" cy="48" r="13" fill="#fff"/><circle cx="46" cy="50" r="5" fill="#19243c"/><circle cx="74" cy="50" r="5" fill="#19243c"/><path d="M29 34l24 6M91 34l-24 6" fill="none" stroke-width="4.5"/><path d="M34 70q26 12 52 0q-2 24 -26 24q-24 0 -26 -24z" fill="#8a1f3d"/><path d="M42 73l5 9 6 -7zM78 73l-5 9 -6 -7z" fill="#fff"/><path d="M50 90q10 -9 20 0q-10 6 -20 0z" fill="#ff9fb5" stroke="none"/></g></svg>`;
 /* ---- liste ---- */
 function liste(){
   goster(`<a class="dugme" href="index.html" style="justify-self:start">← Ana sayfa</a><h1>BÖS Hazırlık</h1>
   <a class="sinav dugme balikli" href="balik.html"><span><b>Balığı Kurtar</b><span>Yanlış yaptığın konuları balıkla çalış</span></span><img src="kahraman/k3.png" width="64" height="64" alt=""></a>
-  <p class="soluk">1 en kolay, 10 en zor. Her deneme 60 soru: Türkçe, Matematik, Hayat Bilgisi.</p>
+  <p class="soluk">1 en kolay, 10 en zor. Hepsini bitiren canavarla kapışsın! Her deneme 60 soru: Türkçe, Matematik, Hayat Bilgisi.</p>
   <div class="denemeler">${DENEMELER.map((d,i)=>{const s=K.sonuc[d.id+'-tum'],y=K.aktif&&K.aktif.id==d.id,ds=d.bolumler.filter(x=>K.sonuc[d.id+'-'+x.id]).length;
+    if(d.canavar)return `<button class="dn cnv ${y?'yarim':s?'bitti':''}" data-id="${d.id}"><span><span class="etk">Çok zor</span><b>${d.ad}</b><span class="soluk">${y?'Yarım kaldı':s?`${s.d}/${s.n} doğru`:ds?`${ds} ders çözüldü`:'Cesaretin var mı? →'}</span></span>${CNV}</button>`;
     return `<button class="dn ${y?'yarim':s?'bitti':''}" data-id="${d.id}"><b>${d.ad}</b><span class="zor" aria-hidden="true"><i style="width:${(i+1)*10}%"></i></span><span class="soluk">${y?'Yarım kaldı':s?`${s.d}/${s.n} doğru`:ds?`${ds} ders çözüldü`:'Başla →'}</span></button>`}).join('')}</div>
   <p class="soluk">Sorular bu site için yazılmıştır, okulun sınavı değildir.</p>`);
   for(const b of ana.querySelectorAll('[data-id]'))b.onclick=()=>detay(b.dataset.id)}
