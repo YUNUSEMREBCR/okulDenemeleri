@@ -179,7 +179,10 @@ const tests = {
         const finger={pointerId:7,pointerType:'touch',clientX:320,clientY:790};
         button.emit('pointerdown',finger);
         button.emit('pointermove',{...finger,clientX:320+46*dx/m,clientY:790+46*dy/m});
+        button.emit('pointerup',{...finger,clientX:320+46*dx/m,clientY:790+46*dy/m});
         advance(300,()=>G.asked>=2);
+        // Yeni soruda hedef seçmeden Ateş: hiçbir şey vurulmamalı
+        button.emit('pointerdown',finger);
         let fired=false, transitioned=G.asked===2;
         if(transitioned){
           transitions++;
@@ -191,9 +194,10 @@ const tests = {
           }
         }
         button.emit('pointerup',finger);
+        advance(1);
         if(transitioned && (fired || G.shots.some(s=>s.l>0))) repeats++;
       }
-      result('Basılı ateş, '+k, transitions===20 && repeats===0 && extra===0,
+      result('Hedef seçmeden ateş, '+k, transitions===20 && repeats===0 && extra===0,
         transitions+'/20 geçiş, '+repeats+' yeni atış görülen deneme, '+extra+' ek sonuç'+
         (Number.isFinite(earliest)?', en erken '+earliest.toFixed(3)+' sn':''));
     }
